@@ -112,6 +112,32 @@ window.Juice = (function () {
       tone({ type: 'sine', f0: NOTES[5], dur: 0.9, vol: 0.12, delay: 0.55 });
       noise({ f0: 6000, f1: 11000, dur: 0.7, vol: 0.06, delay: 0.5 });
     },
+    whir() { noise({ f0: 300, f1: 1400, dur: 0.35, vol: 0.12 }); tone({ type: 'triangle', f0: 140, f1: 420, dur: 0.3, vol: 0.08 }); },
+    tickSlow() { tone({ type: 'triangle', f0: 880, dur: 0.06, vol: 0.14 }); noise({ f0: 3000, dur: 0.03, vol: 0.06 }); },
+    tease(sec) {
+      if (!enabled) return;
+      const c = ensure(); if (!c) return;
+      const t0 = c.currentTime, d = sec || 1.4;
+      const osc = c.createOscillator(), g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(220, t0);
+      osc.frequency.exponentialRampToValueAtTime(700, t0 + d);
+      lfo.frequency.setValueAtTime(9, t0);
+      lfo.frequency.linearRampToValueAtTime(18, t0 + d);
+      lg.gain.value = 0.05;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.09, t0 + 0.1);
+      g.gain.linearRampToValueAtTime(0.13, t0 + d);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.08);
+      lfo.connect(lg); lg.connect(g.gain);
+      osc.connect(g); g.connect(master);
+      osc.start(t0); lfo.start(t0); osc.stop(t0 + d + 0.1); lfo.stop(t0 + d + 0.1);
+    },
+    land() {
+      tone({ type: 'sine', f0: 160, f1: 60, dur: 0.3, vol: 0.55 });
+      noise({ filter: 'lowpass', q: 0.8, f0: 2500, f1: 200, dur: 0.35, vol: 0.35 });
+      [0, 4, 7, 9].forEach((s, i) => tone({ type: 'triangle', f0: NOTES[s] * 2, dur: 0.22, vol: 0.1, delay: 0.06 + i * 0.045 }));
+    },
     lose() { [392, 311.13, 233.08].forEach((f, i) => tone({ type: 'triangle', f0: f, f1: f * 0.96, dur: 0.32, vol: 0.18, delay: i * 0.15 })); },
   };
 
@@ -199,7 +225,85 @@ window.Juice = (function () {
     ], { duration: life, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => el.remove();
   }
 
+  /* ---------------- Sahne: tahtanın arkasındaki prizma ışığı ---------------- */
+  function scene(canvas) {
+    const g = canvas.getContext('2d');
+    let w = 0, h = 0, ratio = 1, glow = 0, glowCol = '255,210,80', raf = 0, t0 = performance.now();
+    const prisms = [], stars = [];
+    function size() {
+      ratio = Math.min(2, window.devicePixelRatio || 1);
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = Math.max(1, w * ratio); canvas.height = Math.max(1, h * ratio);
+    }
+    function seed() {
+      prisms.length = 0; stars.length = 0;
+      for (let i = 0; i < 16; i++) prisms.push({ x: Math.random(), y: Math.random(), s: 8 + Math.random() * 26, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.004, vy: 0.00004 + Math.random() * 0.00012, hue: Math.random() * 360, z: 0.4 + Math.random() * 0.6 });
+      for (let i = 0; i < 40; i++) stars.push({ x: Math.random(), y: Math.random(), p: Math.random() * 6.28, s: 0.6 + Math.random() * 1.6 });
+    }
+    function draw(now) {
+      const t = (now - t0) / 1000;
+      g.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const bg = g.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, '#2b1a6b'); bg.addColorStop(0.5, '#182a6e'); bg.addColorStop(1, '#0b1838');
+      g.fillStyle = bg; g.fillRect(0, 0, w, h);
+      // ışık huzmeleri
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      const ox = w * 0.5, oy = -h * 0.25;
+      for (let i = 0; i < 7; i++) {
+        const a = Math.PI / 2 + Math.sin(t * 0.15 + i * 1.7) * 0.55 + (i - 3) * 0.16;
+        const spread = 0.07 + 0.03 * Math.sin(t * 0.4 + i);
+        const len = h * 1.6;
+        g.beginPath();
+        g.moveTo(ox, oy);
+        g.lineTo(ox + Math.cos(a - spread) * len, oy + Math.sin(a - spread) * len);
+        g.lineTo(ox + Math.cos(a + spread) * len, oy + Math.sin(a + spread) * len);
+        g.closePath();
+        const hue = (i * 52 + t * 12) % 360;
+        const lg = g.createLinearGradient(ox, oy, ox, oy + len);
+        lg.addColorStop(0, `hsla(${hue}, 90%, 70%, ${0.16 + glow * 0.25})`);
+        lg.addColorStop(1, `hsla(${hue}, 90%, 60%, 0)`);
+        g.fillStyle = lg; g.fill();
+      }
+      // yıldızcıklar
+      for (const s of stars) {
+        const a = 0.25 + 0.75 * Math.max(0, Math.sin(t * 2 + s.p));
+        g.fillStyle = `rgba(255,255,255,${a * 0.7})`;
+        g.beginPath(); g.arc(s.x * w, s.y * h, s.s, 0, 6.28); g.fill();
+      }
+      // süzülen prizmalar
+      for (const p of prisms) {
+        p.y -= p.vy * 16; p.r += p.vr * 16;
+        if (p.y < -0.1) { p.y = 1.1; p.x = Math.random(); }
+        const x = p.x * w + Math.sin(t * 0.3 + p.hue) * 10 * p.z, y = p.y * h, s = p.s * p.z;
+        g.save(); g.translate(x, y); g.rotate(p.r);
+        g.beginPath(); g.moveTo(0, -s); g.lineTo(s * 0.87, s * 0.5); g.lineTo(-s * 0.87, s * 0.5); g.closePath();
+        const pg = g.createLinearGradient(-s, -s, s, s);
+        pg.addColorStop(0, `hsla(${(p.hue + t * 20) % 360}, 90%, 75%, ${0.22 * p.z})`);
+        pg.addColorStop(1, `hsla(${(p.hue + 120 + t * 20) % 360}, 90%, 65%, ${0.05 * p.z})`);
+        g.fillStyle = pg; g.fill();
+        g.strokeStyle = `rgba(255,255,255,${0.35 * p.z})`; g.lineWidth = 1; g.stroke();
+        g.restore();
+      }
+      if (glow > 0.01) {
+        const rg = g.createRadialGradient(w / 2, h * 0.5, 10, w / 2, h * 0.5, Math.max(w, h) * 0.7);
+        rg.addColorStop(0, `rgba(${glowCol},${glow * 0.45})`); rg.addColorStop(1, `rgba(${glowCol},0)`);
+        g.fillStyle = rg; g.fillRect(0, 0, w, h);
+        glow *= 0.94;
+      }
+      g.restore();
+      if (!reduce && !document.hidden) raf = requestAnimationFrame(draw); else raf = 0;
+    }
+    size(); seed();
+    if (window.ResizeObserver) new ResizeObserver(() => { size(); if (!raf) draw(performance.now()); }).observe(canvas);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && !raf && !reduce) raf = requestAnimationFrame(draw); });
+    raf = requestAnimationFrame(draw);
+    return {
+      pulse(rgb, k) { glowCol = rgb || '255,210,80'; glow = Math.min(1, glow + (k || 0.8)); if (reduce) draw(performance.now()); },
+    };
+  }
+
   function vibrate(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* yok say */ } }
 
-  return { reduce, sound, attach, burst: (x, y, n, o) => spawn(x, y, n || 40, o), rain: (n) => spawn(0, 0, n || 120, { rain: true }), praise, vibrate };
+  return { reduce, sound, attach, scene, burst: (x, y, n, o) => spawn(x, y, n || 40, o), rain: (n) => spawn(0, 0, n || 120, { rain: true }), praise, vibrate };
 })();
