@@ -145,6 +145,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
   box-shadow: 0 22px 44px -16px rgba(10, 8, 32, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 .hero-vid { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -52%; z-index: 3; pointer-events: none; }
+.hero-vid video:not(.on) { display: none; }
 .hero-vid video { width: 100%; aspect-ratio: 600 / 480; display: block;
   -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); }
 .hero-fly { position: absolute; left: 50%; bottom: 6%; width: 100%; aspect-ratio: 600 / 480; translate: -50% 0; z-index: 3; pointer-events: none; }
@@ -156,6 +157,22 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
 .beam-layer { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 6; overflow: visible; }
 .palm-glow { position: absolute; z-index: 6; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, #ffffff 0%, rgba(255, 255, 255, 0.9) 22%, rgba(120, 220, 255, 0.55) 45%, rgba(217, 70, 239, 0) 72%); }
+.meter-row { display: flex; align-items: center; gap: 8px; padding: 0 2px; }
+.meter { flex: 1; height: 12px; border-radius: 6px; overflow: hidden; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); }
+.meter i { display: block; height: 100%; width: 0; border-radius: 6px; transition: width 0.45s cubic-bezier(.2,.8,.3,1);
+  background: linear-gradient(90deg, #ff3355, #ff8400, #ffcc00, #00d47e, #00b4ff, #6366f1, #d946ef); }
+.ult { flex: none; font: 800 0.74rem/1 var(--f-display); letter-spacing: 0.02em; padding: 0.5rem 0.7rem; border-radius: 10px; border: 0; cursor: pointer; color: #14243a;
+  background: linear-gradient(90deg, #ff8fa3, #ffd36b, #7ff0b8, #7fd3ff, #d9a3ff); }
+.ult:disabled { opacity: 0.35; filter: grayscale(0.7); cursor: default; }
+.ult.ready { animation: ultReady 0.9s ease-in-out infinite alternate; }
+.ult[aria-pressed="true"] { outline: 3px solid #ffffff; outline-offset: 2px; }
+@keyframes ultReady { to { transform: scale(1.06); box-shadow: 0 0 16px rgba(255, 255, 255, 0.7); } }
+.shield-ico { display: inline-grid; place-items: center; }
+.shield-ico svg { width: 16px; height: 18px; }
+.stage.shielded .board-wrap::after { content: ""; position: absolute; inset: 0; border-radius: 14px; pointer-events: none; z-index: 2;
+  box-shadow: 0 0 0 3px rgba(127, 227, 255, 0.95), 0 0 26px rgba(127, 227, 255, 0.8), inset 0 0 34px rgba(127, 227, 255, 0.35);
+  animation: shieldGlow 1.6s ease-in-out infinite alternate; }
+@keyframes shieldGlow { to { box-shadow: 0 0 0 3px rgba(217, 160, 255, 0.95), 0 0 34px rgba(217, 160, 255, 0.8), inset 0 0 40px rgba(217, 160, 255, 0.3); } }
 .intro-face { width: 58px; height: 58px; border-radius: 50%; padding: 3px; object-fit: cover;
   background: conic-gradient(#ff3355, #ff8400, #ffcc00, #00d47e, #00b4ff, #6366f1, #d946ef, #ff3355); }
 .intro-card .tag { font: 700 0.7rem/1 var(--f-mono); letter-spacing: 0.11em; text-transform: uppercase; color: #6d3df5; }
@@ -401,7 +418,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
   .phone { max-width: 420px; margin-inline: auto; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .shake, .slot-glow, .spinny, .spinny-rev, .trail, .pw.pulse, .marquee.lit .spectrum { animation: none; }
+  .shake, .slot-glow, .spinny, .spinny-rev, .trail, .pw.pulse, .marquee.lit .spectrum, .ult.ready, .stage.shielded .board-wrap::after { animation: none; }
   .arrow .aface, .spark, .reel.tease { transition: none; animation: none; }
   .mline { transition: none; }
 }
@@ -423,6 +440,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
           <div class="hud">
             <span class="lvl">Seviye <b id="lvl">1</b></span>
             <span class="hearts" id="hearts" aria-label="Can">♥♥♥</span>
+            <span class="shield-ico" id="shieldIco" title="Kalkan" hidden><svg viewBox="0 0 20 22" aria-label="Kalkan açık"><path d="M10 1.5 18.5 6.2v9.6L10 20.5 1.5 15.8V6.2z" fill="rgba(127,227,255,0.25)" stroke="#7fe3ff" stroke-width="2" stroke-linejoin="round"/></svg></span>
             <span>Çevirme <b id="spins">0</b></span>
             <span><b id="left">0</b> ok</span>
             <button class="sound-btn" id="sound" type="button" aria-label="Sesi kapat"></button>
@@ -431,7 +449,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
             <svg id="board" viewBox="0 0 392 392" role="group" aria-label="Prizma tahtası"></svg>
             <div class="praise-layer" id="praise"></div>
             <div class="hero-fly" id="hero" aria-hidden="true" hidden><div class="hero-rays"></div><img src="img/prizmo-ucus-kare.webp" alt=""></div>
-            <div class="hero-vid" id="heroVid" aria-hidden="true" hidden><video src="img/prizmo-ucus.mp4" muted playsinline preload="auto"></video></div>
+            <div class="hero-vid" id="heroVid" aria-hidden="true" hidden><video data-kind="fly" src="img/prizmo-ucus.mp4" muted playsinline preload="auto"></video><video data-kind="rain" src="img/prizmo-yagmur.mp4" muted playsinline preload="auto"></video><video data-kind="shield" src="img/prizmo-kalkan.mp4" muted playsinline preload="auto"></video></div>
             <div class="intro" id="intro" hidden>
               <div class="intro-card">
                 <img class="intro-face" src="img/kahraman-yuz-256.webp" alt="Prizmo" width="58" height="58">
@@ -449,6 +467,10 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
             <svg class="prism-ico" viewBox="0 0 18 16"><path d="M9 1.5 16.5 14.5h-15z" fill="rgba(255,255,255,0.16)" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 4.5 6 12.5" stroke="#ffffff" stroke-width="1" opacity="0.6"/></svg>
             <span class="marquee-title">PRİZMA ÇARK</span>
             <span class="spectrum r"></span>
+          </div>
+          <div class="meter-row">
+            <div class="meter" role="progressbar" aria-label="Prizma gücü" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter"><i id="meterFill"></i></div>
+            <button class="ult" id="ult" type="button" disabled aria-pressed="false">Gökkuşağı</button>
           </div>
           <div class="powers" id="powers"></div>
           <div class="reels-bay">
@@ -481,6 +503,8 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
         <div class="power"><svg viewBox="0 0 40 40" aria-hidden="true" data-icon="ghost"></svg><p><b>Görünmezlik.</b> Ok taşlardan ve oklardan değmeden geçer. Aynalar ve portal kapıları yine çalışır, renk kuralı da geçerli.</p></div>
         <div class="power"><svg viewBox="0 0 40 40" aria-hidden="true" data-icon="portal"></svg><p><b>Portal.</b> Seçtiğin ok portala girer ve doğrudan kendi renginin kenarından çıkar.</p></div>
         <div class="power"><svg viewBox="0 0 40 40" aria-hidden="true" data-icon="star"></svg><p><b>Yıldız.</b> O çarkın aynasının yönünü sen seçersin.</p></div>
+        <div class="power"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="rbw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff3355"/><stop offset="0.5" stop-color="#ffcc00"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs><path d="M5 30a15 15 0 0 1 30 0" fill="none" stroke="url(#rbw)" stroke-width="6" stroke-linecap="round"/></svg><p><b>Gökkuşağı.</b> Aynadan sekerek çıkardığın oklar prizma göstergesini doldurur. Dolunca Prizmo gelir ve dokunduğun renkteki 5 oka kadar hepsini uçurur.</p></div>
+        <div class="power"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 34 12v16l-14 8-14-8V12z" fill="rgba(127,227,255,0.25)" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/></svg><p><b>Kalkan.</b> Canın 1'e düşünce Prizmo gelip kalkan açar (bölüm başına bir kez). Bir sonraki hatanda can gitmez.</p></div>
       </div>
       <div class="note">
         <h3>Reklam ve satın alma açılınca</h3>
@@ -602,16 +626,28 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
   }
 
   /* Prizmo videosu: yükselir, avuçlarında ışık toplar, patlatır, yukarı uçar. Patlama anında ışın hedefe gider. */
-  let videoFailed = false;
-  const VPALMS = [[0.2, 0.67], [0.77, 0.67]];
-  function videoReady() {
-    const box = $('heroVid'), v = box && box.querySelector('video');
-    return !!v && !videoFailed && v.readyState >= 3;
+  /* Prizmo klipleri: fly = ışın atar, rain = gökkuşağı yağdırır, shield = kalkan açar. Zamanlar saniye. */
+  const CLIPS = {
+    fly: { gather: 1.25, impact: 1.85, palms: [[0.2, 0.67], [0.77, 0.67]] },
+    rain: { gather: 1.15, impact: 1.5 },
+    shield: { gather: 1.05, impact: 1.42 },
+  };
+  const videoFailed = {};
+  let heroToken = 0;
+  const clipEl = (kind) => { const box = $('heroVid'); return box && box.querySelector(`video[data-kind="${kind}"]`); };
+  function videoReady(kind) {
+    kind = kind || 'fly';
+    const v = clipEl(kind);
+    return !!v && !videoFailed[kind] && v.readyState >= 3;
   }
-  function heroVideo(target, onImpact, rate) {
+  function heroVideo(target, onImpact, rate, kind) {
+    kind = kind || 'fly';
+    const clip = CLIPS[kind];
     return new Promise((resolve) => {
-      const box = $('heroVid'), v = box.querySelector('video');
+      const box = $('heroVid'), v = clipEl(kind), token = ++heroToken;
       box.getAnimations().forEach((x) => x.cancel());
+      box.querySelectorAll('video').forEach((x) => { if (x !== v) { x.pause(); x.classList.remove('on'); } });
+      v.classList.add('on');
       heroBusy = true; heroAt = performance.now();
       box.hidden = false;
       try { v.currentTime = 0; } catch (e) { /* yok say */ }
@@ -619,37 +655,54 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
       SND.hero();
       box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, fill: 'forwards' });
       let done = false, gathered = false, fired = false;
+      const palms = () => {
+        const pr = $('phone').getBoundingClientRect(), br = v.getBoundingClientRect();
+        return clip.palms.map(([fx, fy]) => [br.left - pr.left + br.width * fx, br.top - pr.top + br.height * fy]);
+      };
+      const impact = () => {
+        if (fired) return;
+        fired = true;
+        scene.pulse('255,255,255', 1);
+        J.vibrate([30, 50, 30]);
+        if (clip.palms) beamShot(palms(), target, onImpact);
+        else { lightUp(); if (onImpact) onImpact(); }
+      };
       const finish = () => {
         if (done) return;
         done = true;
-        box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }).onfinish = () => { box.hidden = true; v.pause(); };
-        heroBusy = false;
+        if (!fired) impact();
+        if (token === heroToken) {
+          box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }).onfinish = () => { if (token === heroToken) { box.hidden = true; v.pause(); } };
+          heroBusy = false;
+        }
         resolve();
-      };
-      const palms = () => {
-        const pr = $('phone').getBoundingClientRect(), br = v.getBoundingClientRect();
-        return VPALMS.map(([fx, fy]) => [br.left - pr.left + br.width * fx, br.top - pr.top + br.height * fy]);
       };
       const tick = () => {
         if (done) return;
+        if (token !== heroToken) { finish(); return; }
         const t = v.currentTime;
-        if (!gathered && t >= 1.25) { gathered = true; SND.tease(0.55 / rate); }
-        if (!fired && t >= 1.85) { fired = true; scene.pulse('255,255,255', 1); J.vibrate([30, 50, 30]); beamShot(palms(), target, onImpact); }
+        if (!gathered && t >= clip.gather) { gathered = true; SND.tease(Math.max(0.3, (clip.impact - clip.gather) / rate)); }
+        if (t >= clip.impact) impact();
         if (v.ended || t >= (v.duration || 3) - 0.08) finish(); else requestAnimationFrame(tick);
       };
       const started = v.play();
       if (started && started.then) {
         started.then(() => requestAnimationFrame(tick)).catch(() => {
-          videoFailed = true; box.hidden = true; heroBusy = false;
+          videoFailed[kind] = true; box.hidden = true; heroBusy = false;
           heroAct(target, onImpact, rate > 1 ? 1500 : 1900).then(resolve);
         });
       } else requestAnimationFrame(tick);
       setTimeout(finish, 3200 / rate + 900);
     });
   }
+  /* Klip hazırsa onu, değilse ışınlı uçuşu oynatır. */
+  function heroPlay(kind, target, onImpact) {
+    if (!reduce && videoReady(kind)) return heroVideo(target, onImpact, 1, kind);
+    return heroAct(target, onImpact, 1900);
+  }
 
   function heroAct(target, onImpact, D) {
-    if (!reduce && videoReady()) return heroVideo(target, onImpact, D && D < 1700 ? 1.3 : 1);
+    if (!reduce && videoReady('fly')) return heroVideo(target, onImpact, D && D < 1700 ? 1.3 : 1, 'fly');
     return new Promise((resolve) => {
       const hero = $('hero');
       if (reduce || !hero || !hero.animate) { if (onImpact) onImpact(); resolve(); return; }
@@ -699,7 +752,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
   function heroMoment() {
     const now = performance.now();
     if (heroBusy || now - heroAt < 6000 || reduce) return;
-    if (videoReady()) {
+    if (videoReady('fly')) {
       const vb = svg.viewBox.baseVal;
       heroAct(toPhone(vb.width / 2, vb.height * 0.42), () => { SND.reward(); }, 1900);
       return;
@@ -1122,6 +1175,11 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
       el('circle', { cx: X(a.c), cy: Y(a.r), r: 24, fill: 'none', stroke: 'var(--violet)', 'stroke-width': 3, 'stroke-dasharray': '5 4' }, layer.path);
       return;
     }
+    if (armed === 'rainbow') {
+      [a].concat(st.arrows.filter((x) => x !== a && x.col === a.col)).slice(0, 5).forEach((t) =>
+        el('circle', { cx: X(t.c), cy: Y(t.r), r: 24, fill: 'none', stroke: '#ffffff', 'stroke-width': 3, 'stroke-dasharray': '5 4' }, layer.path));
+      return;
+    }
     const t = Prizma.trace(L, st, a, { power: armed });
     const color = t.ok ? colorVar(a.col) : 'var(--bad)';
     const segs = [];
@@ -1238,6 +1296,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
     $('lvl').textContent = n;
     $('hearts').textContent = '♥'.repeat(Math.max(0, hearts)) + '♡'.repeat(3 - Math.max(0, hearts));
     $('spins').textContent = spins;
+    if ($('ult')) renderMeter();
     $('left').textContent = st.arrows.length;
     const over = hearts <= 0 || !st.arrows.length;
     $('spin').disabled = spins <= 0 || busy || spinning || over;
@@ -1293,7 +1352,17 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
     if (hearts <= 0) { SND.lose(); say('Canlar bitti.', 'lose', { label: 'Tekrar dene', onClick: () => start(n) }); hud(); return; }
     if (spins <= 0 && !canMove()) {
       if (!freeSpinUsed) {
-        say('Çevirme kalmadı.', 'lose', { label: '+3 çevirme (ücretsiz)', onClick: () => { freeSpinUsed = true; spins += 3; say('3 çevirme eklendi.'); hud(); } });
+        say('Çevirme kalmadı.', 'lose', { label: "Prizmo'yu çağır (+3 çevirme)", onClick: () => {
+          if (freeSpinUsed) return;
+          freeSpinUsed = true; busy = true; hud();
+          say('Prizmo geliyor…');
+          const vb = svg.viewBox.baseVal;
+          heroPlay('fly', toPhone(vb.width / 2, vb.height * 0.85), () => {
+            spins += 3; busy = false;
+            praise('+3 çevirme', 'cool', 'Prizmo getirdi', 1300);
+            say('Prizmo 3 çevirme getirdi.'); hud();
+          });
+        } });
       } else say('Çevirme kalmadı ve hiçbir ok çıkamıyor.', 'lose', { label: 'Tekrar dene', onClick: () => start(n) });
     }
     hud();
@@ -1303,6 +1372,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
     if (busy || spinning || hearts <= 0) return;
     clearPath();
     const power = armed;
+    if (power === 'rainbow') { ultimate(a); return; }
     if (power === 'bomb' && !a.charged && !reduce) {
       a.charged = true;
       busy = true; hud();
@@ -1367,6 +1437,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
         st.arrows = st.arrows.filter((x) => x !== a);
         const broke = res.events.filter((e) => e.type === 'breakArrow').length;
         const smashed = res.events.filter((e) => e.type === 'breakStone').length;
+        addMeter((res.bounces > 0 ? 10 + 5 * (res.bounces - 1) : 3) + broke * 8);
         const now = performance.now();
         streak = now - lastExit < 3200 ? streak + 1 : 1;
         lastExit = now;
@@ -1397,12 +1468,15 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
         if (res.bounces > 0) bits.push('+1 çevirme');
         say(bits.length ? bits.join(' · ') + '.' : 'Çıktı. Düz çıkış çevirme kazandırmaz.');
       } else {
-        hearts--; shake(); streak = 0;
+        const saved = useShield();
+        if (!saved) hearts--;
+        shake(); streak = 0;
         SND.bump(); J.vibrate(70);
         const fl = el('rect', { x: M, y: M, width: L.size * C, height: L.size * C, rx: 8, fill: 'var(--bad)', opacity: 0 }, layer.fx);
         if (fl.animate && !reduce) fl.animate([{ opacity: 0.3 }, { opacity: 0 }], { duration: 380 }).onfinish = () => fl.remove(); else fl.remove();
         const why = res.end === 'arrow' ? 'Önünde başka bir ok var.' : res.end === 'stone' ? 'Taşa çarptı.' : res.end === 'loop' ? 'Ok aynalar arasında dönüp duruyor.' : `${colorName(a.col)} ok ${colorName(L.sides[res.side])} kenardan çıkamaz.`;
-        say(why + ' −1 can.', 'lose');
+        say(why + (saved ? ' Kalkan seni korudu, can gitmedi.' : ' −1 can.'), saved ? '' : 'lose');
+        if (!saved && hearts === 1) setTimeout(callShield, 500);
       }
       hud(); checkEnd();
     });
@@ -1613,7 +1687,11 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
       SND.win(); J.vibrate([30, 40, 30]);
       reels.forEach((r) => { const [rx, ry] = centerOf(r.box); J.burst(rx, ry, 35, { power: 9 }); shockwave(rx, ry); });
     }
-    if (got.length) notes.push(got.join(' ve ') + ' kazandın');
+    if (got.length) {
+      const counts = {};
+      got.forEach((g) => { counts[g] = (counts[g] || 0) + 1; });
+      notes.push(Object.entries(counts).map(([g, c]) => (c > 1 ? c + ' ' : '') + g).join(' ve ') + ' kazandın');
+    }
     if (starSlots.some(Boolean)) notes.push('Yıldızlı aynaya dokunup yönünü seç');
     say(notes.length ? notes.join('. ') + '.' : 'Aynalar yerleşti.', notes[0] && notes[0].startsWith('Üçlü') ? 'win' : '');
     hud(); checkEnd();
@@ -1676,6 +1754,95 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
     setTimeout(() => SND.whir(), 260);
     return 180 + list.length * 45 + 520;
   }
+  let meter = 0;
+  try { meter = Math.min(100, +(localStorage.getItem('prizma.meter') || 0)); } catch (e) { meter = 0; }
+  function renderMeter() {
+    $('meterFill').style.width = meter + '%';
+    $('meter').setAttribute('aria-valuenow', String(Math.round(meter)));
+    const ult = $('ult');
+    ult.disabled = meter < 100 || busy || spinning || hearts <= 0 || !st || !st.arrows.length;
+    ult.classList.toggle('ready', meter >= 100);
+    ult.setAttribute('aria-pressed', String(armed === 'rainbow'));
+  }
+  function addMeter(v) {
+    if (v <= 0) return;
+    const was = meter;
+    meter = Math.min(100, meter + v);
+    try { localStorage.setItem('prizma.meter', String(meter)); } catch (e) { /* yok say */ }
+    renderMeter();
+    if (was < 100 && meter >= 100) {
+      SND.reward(); lightUp();
+      setTimeout(() => praise('Güç hazır!', 'cool', 'Gökkuşağı düğmesine bas', 1500), 350);
+    }
+  }
+  function liftAway(a, i) {
+    const k = st.arrows.indexOf(a);
+    if (k >= 0) st.arrows.splice(k, 1);
+    const [px, py] = toPhone(X(a.c), Y(a.r));
+    J.burst(px, py, 26, { power: 6, spread: Math.PI * 2 });
+    SND.exit(i + 1);
+    if (reduce || !a.node.animate) { a.node.remove(); return; }
+    for (let q = 0; q < 6; q++) {
+      const tr = el('circle', { cx: X(a.c), cy: Y(a.r) - q * 34, r: 8 - q, fill: ['#ff3355', '#ff8400', '#ffcc00', '#00d47e', '#00b4ff', '#d946ef'][q], class: 'trail' }, layer.fx);
+      setTimeout(() => tr.remove(), 500);
+    }
+    a.node.animate([
+      { translate: '0px 0px', opacity: 1 },
+      { translate: '0px 12px', opacity: 1, offset: 0.2 },
+      { translate: '0px -460px', opacity: 0 },
+    ], { duration: 650, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'forwards' }).onfinish = () => a.node.remove();
+  }
+  function ultimate(a) {
+    armed = null;
+    const same = st.arrows.filter((x) => x !== a && x.col === a.col);
+    const targets = [a].concat(same).slice(0, 5);
+    meter = 0;
+    try { localStorage.setItem('prizma.meter', '0'); } catch (e) { /* yok say */ }
+    busy = true; clearPath(); hud(); renderMeter();
+    say('Prizmo gökkuşağını çağırıyor…');
+    const vb = svg.viewBox.baseVal;
+    heroPlay('rain', toPhone(vb.width / 2, vb.height / 2), () => {
+      targets.forEach((t, i) => setTimeout(() => liftAway(t, i), i * 130));
+      setTimeout(() => {
+        busy = false;
+        praise('Gökkuşağı!', 'pink', `${targets.length} ok uçtu`, 1300);
+        say(`Gökkuşağı ${targets.length} oku uçurdu.`);
+        hud(); checkEnd();
+      }, targets.length * 130 + 700);
+    });
+  }
+
+  /* Kalkan: canın 1'e düşünce Prizmo gelir (bölüm başına bir kez); bir sonraki hata affedilir. */
+  let shield = false, shieldUsed = false;
+  function renderShield() {
+    $('stage').classList.toggle('shielded', shield);
+    $('shieldIco').hidden = !shield;
+  }
+  function callShield() {
+    if (shieldUsed || shield || hearts !== 1 || !st.arrows.length) return;
+    shieldUsed = true;
+    busy = true; hud();
+    say('Prizmo seni korumaya geliyor…');
+    const vb = svg.viewBox.baseVal;
+    heroPlay('shield', toPhone(vb.width / 2, vb.height / 2), () => {
+      shield = true; renderShield();
+      SND.reward();
+      praise('Kalkan!', 'cool', 'bir hatan affedilecek', 1400);
+      say('Kalkan açık: bir sonraki hatanda can gitmez.');
+      busy = false; hud();
+    });
+  }
+  function useShield() {
+    if (!shield) return false;
+    shield = false; renderShield();
+    const vb = svg.viewBox.baseVal;
+    const [cx, cy] = toPhone(vb.width / 2, vb.height / 2);
+    J.burst(cx, cy, 60, { colors: ['#7fe3ff', '#d9a0ff', '#ffffff'], power: 9, spread: Math.PI * 2 });
+    shockwave(cx, cy, '#7fe3ff');
+    SND.crack();
+    return true;
+  }
+
   let autoNext = 0;
   function start(level) {
     if (autoNext) { clearInterval(autoNext); autoNext = 0; }
@@ -1686,8 +1853,9 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
     if ($('praise')) $('praise').textContent = '';
     hearts = 3; spins = L.spins; held = [false, false, false]; starSlots = [false, false, false];
     shownSym = ['.', '.', '.'];
+    shield = false; shieldUsed = false;
     inv = { bomb: 0, ghost: 0, portal: 0 }; armed = null; busy = false; spinning = false; freeSpinUsed = false;
-    drawBoard(); buildReels(); buildPowers(); syncSlots(); hud();
+    drawBoard(); buildReels(); buildPowers(); syncSlots(); hud(); renderShield();
     const settle = arrive();
     if (settle) { busy = true; hud(); setTimeout(() => { busy = false; hud(); }, settle); }
     say('Çevir, aynalar yerleşsin. Ya da önü açık bir oku dene.');
@@ -1728,13 +1896,20 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
   document.addEventListener('pointerdown', () => SND.unlock());
   J.attach($('phone'));
   scene = J.scene($('scene'));
-  { const pre = new Image(); pre.src = $('hero').querySelector('img').src; const v = $('heroVid').querySelector('video'); try { v.load(); } catch (e) { /* yok say */ } }
+  { const pre = new Image(); pre.src = $('hero').querySelector('img').src; $('heroVid').querySelectorAll('video').forEach((v) => { try { v.load(); } catch (e) { /* yok say */ } }); }
   soundIcon();
+  $('ult').addEventListener('click', () => {
+    if (meter < 100 || busy || spinning) return;
+    armed = armed === 'rainbow' ? null : 'rainbow';
+    SND.tap(); clearPath();
+    say(armed ? 'Gökkuşağı hazır: bir oka dokun, o renkteki oklar (en fazla 5) uçup gidecek.' : 'Gökkuşağı bırakıldı.');
+    hud();
+  });
   $('spin').addEventListener('click', spin);
   $('restart').addEventListener('click', () => start(n));
   $('preview').addEventListener('change', clearPath);
   $('intro-ok').addEventListener('click', () => { $('intro').hidden = true; });
-  window.__prizma = { start, hero: () => heroMoment(), give(pw) { inv[pw] = (inv[pw] || 0) + 1; hud(); }, debugSlots(cfg) { st.slotState = cfg.slice(); syncSlots(); }, get state() { return { n, arrows: st.arrows.length, spins, hearts, inv: { ...inv }, slotState: st.slotState.slice(), solution: L.solution }; } };
+  window.__prizma = { start, hero: () => heroMoment(), give(pw) { inv[pw] = (inv[pw] || 0) + 1; hud(); }, fill() { addMeter(100); }, failing() { const x = st.arrows.find((q) => !Prizma.trace(L, st, q).ok); return x ? x.id : null; }, debugSlots(cfg) { st.slotState = cfg.slice(); syncSlots(); }, get state() { return { n, arrows: st.arrows.length, spins, hearts, inv: { ...inv }, slotState: st.slotState.slice(), solution: L.solution }; } };
   start(1);
 })();
 </script>
