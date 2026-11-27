@@ -1,88 +1,97 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ok Kaçış</title>
-<meta name="description" content="Okları doğru sırayla tahtadan kaçırdığın bir bulmaca oyunu.">
-<meta name="theme-color" content="#eaeff5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a1f3a" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Prizmo</title>
+<meta name="description" content="Prizmo: mirror and arrow puzzle with a superhero.">
+<meta name="theme-color" content="#14103a">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/prizmo-menu.webp" type="image/webp">
+<link rel="apple-touch-icon" href="img/prizmo-menu.webp">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
-<style>
-  /* Telefon çentiği / alt çubuk için güvenli alan */
-  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
-  html { box-sizing: border-box; }
-</style>
 </head>
 <body>
 <!-- GAME:BEGIN -->
-<canvas class="bg-canvas" id="bg" aria-hidden="true"></canvas>
 <div class="app">
-  <header class="hud">
-    <div class="titleblock">
-      <span class="tb-label" id="lvLabel">SEVİYE</span>
-      <span class="tb-num" id="lvNum">1</span>
-      <span class="tb-meta"><span id="lvSize"></span><span id="lvLeft"></span></span>
-    </div>
-    <div class="tools">
-      <button type="button" class="tool" id="btnHome" aria-label="Ana menü">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg>
-      </button>
-      <button type="button" class="tool" id="btnHint" aria-label="İpucu">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17h5.2v-1.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>
-        <span class="badge" id="hintBadge">3</span>
-      </button>
-      <button type="button" class="tool" id="btnRestart" aria-label="Baştan başla">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.8-6.3"/><path d="M3.5 4v5h5"/></svg>
-      </button>
-      <button type="button" class="tool" id="btnSound" aria-label="Ses" aria-pressed="true">
-        <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.8L13 19V5L7.8 9.5H4z"/><path d="M16.5 8.8a4.6 4.6 0 0 1 0 6.4M19 6.3a8.2 8.2 0 0 1 0 11.4"/></svg>
-        <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.8L13 19V5L7.8 9.5H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
-      </button>
-    </div>
-  </header>
-  <section class="scorebar" id="scorebar" aria-label="Skor">
-    <div class="sb-score">
-      <span class="sb-label" id="sbScoreLabel">SKOR</span>
-      <span class="sb-value" id="sbScore">0</span>
-      <span class="sb-sub" id="sbSub"></span>
-    </div>
-    <div class="sb-mid">
-      <div class="hearts" id="hearts" role="img"></div>
-      <div class="timer" id="timer" role="timer" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.5 2M9.5 3h5"/></svg>
-        <span class="timer-num" id="timerNum">1:00</span>
-        <span class="timer-bar" aria-hidden="true"><i id="timerBar"></i></span>
-        <span class="timer-delta" id="timerDelta" aria-hidden="true"></span>
+  <div class="phone" id="phone">
+    <div class="stage" id="stage">
+      <canvas class="scene" id="scene" aria-hidden="true"></canvas>
+      <div class="hud">
+        <button class="icon-btn" id="btnHome" type="button" data-i18n-aria="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7M6.5 10v9.5h11V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="lvl" id="lvlBox"><span data-i18n="hudLevel">Level</span> <b id="lvl">1</b></span>
+        <span class="timer" id="timerBox" hidden><b id="timer">1:30</b><span class="timer-delta" id="timerDelta" aria-hidden="true"></span></span>
+        <span class="hearts" id="hearts"></span>
+        <span class="shield-ico" id="shieldIco" hidden><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M10 1.5 18.5 6.2v9.6L10 20.5 1.5 15.8V6.2z" fill="rgba(127,227,255,0.25)" stroke="#7fe3ff" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        <span><span data-i18n="hudSpins">Spins</span> <b id="spins">0</b></span>
+        <span id="leftBox"></span>
+        <button class="icon-btn" id="btnGear" type="button" data-i18n-aria="settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="board-wrap">
+        <svg id="board" viewBox="0 0 392 392" role="group" aria-label="Prizmo"></svg>
+        <div class="praise-layer" id="praise"></div>
+        <div class="hero-fly" id="hero" aria-hidden="true" hidden><div class="hero-rays"></div><img src="img/prizmo-ucus-kare.webp" alt=""></div>
+        <div class="hero-vid" id="heroVid" aria-hidden="true" hidden><video data-kind="fly" src="img/prizmo-ucus.mp4" muted playsinline preload="auto"></video><video data-kind="rain" src="img/prizmo-yagmur.mp4" muted playsinline preload="auto"></video><video data-kind="shield" src="img/prizmo-kalkan.mp4" muted playsinline preload="auto"></video></div>
+        <div class="intro" id="intro" hidden>
+          <div class="intro-card">
+            <img class="intro-face" src="img/kahraman-yuz-256.webp" alt="Prizmo" width="58" height="58">
+            <span class="tag" id="intro-tag"></span>
+            <h3 id="intro-title"></h3>
+            <p id="intro-text"></p>
+            <button class="mini" id="intro-ok" type="button" data-i18n="start">Start</button>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="sb-combo" id="sbCombo" data-level="1">
-      <span class="sb-label" id="sbComboLabel">KOMBO</span>
-      <span class="sb-value" id="sbComboVal">x1</span>
-      <span class="sb-meter" aria-hidden="true"><i id="sbComboBar"></i></span>
+    <div class="cabinet">
+      <div class="marquee" aria-hidden="true">
+        <span class="spectrum l"></span>
+        <svg class="prism-ico" viewBox="0 0 18 16"><path d="M9 1.5 16.5 14.5h-15z" fill="rgba(255,255,255,0.16)" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 4.5 6 12.5" stroke="#ffffff" stroke-width="1" opacity="0.6"/></svg>
+        <span class="marquee-title">PRIZMO</span>
+        <span class="spectrum r"></span>
+      </div>
+      <div class="meter-row">
+        <div class="meter" role="progressbar" data-i18n-aria="meterLabel" aria-label="Prism power" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter"><i id="meterFill"></i></div>
+        <button class="ult" id="ult" type="button" disabled aria-pressed="false" data-i18n="ultBtn">Rainbow</button>
+      </div>
+      <div class="powers" id="powers"></div>
+      <div class="reels-bay">
+        <div class="reels" id="reels"></div>
+      </div>
+      <div class="spin-frame">
+        <button class="spin" id="spin" type="button" data-i18n="spinBtn">SPIN</button>
+      </div>
+      <div class="msg" id="msg" aria-live="polite"></div>
     </div>
-  </section>
-  <main class="stage" id="stage">
-    <canvas id="board" aria-label="Oyun tahtası"></canvas>
-    <p class="tip" id="tip"></p>
-  </main>
-  <aside class="banner-slot" id="bannerSlot" aria-label="Reklam" hidden></aside>
+  </div>
 </div>
-<div class="toast" id="toast" role="status" hidden></div>
-<div class="overlay" id="overlay" hidden>
-  <div class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="cardTitle"></div>
+
+<div class="menu" id="menu" hidden>
+  <div class="menu-inner">
+    <img class="menu-hero" src="img/prizmo-menu.webp" alt="Prizmo" width="210" height="210">
+    <h1 class="logo">Prizmo</h1>
+    <p class="tagline" data-i18n="tagline"></p>
+    <button class="big primary" id="btnPlay" type="button"><span data-i18n="continue"></span><small id="playLevel"></small></button>
+    <button class="big" id="btnTA" type="button"><span data-i18n="timeAttack"></span><small id="taBest"></small></button>
+    <div class="menu-row">
+      <button class="chip" id="btnHow" type="button" data-i18n="howTo"></button>
+      <button class="chip" id="btnSettings" type="button" data-i18n="settings"></button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <h2 id="sheetTitle"></h2>
+    <div id="sheetBody"></div>
+    <button class="big" id="sheetClose" type="button" data-i18n="close">Close</button>
+  </div>
 </div>
 <!-- GAME:END -->
-<script src="config.js"></script>
-<script src="js/i18n.js"></script>
-<script src="js/levels.js"></script>
-<script src="js/sound.js"></script>
-<script src="js/fx.js"></script>
-<script src="js/background.js"></script>
-<script src="js/ads.js"></script>
-<script src="js/game.js"></script>
+<script src="js/prizmo-i18n.js"></script>
+<script src="js/prizma.js"></script>
+<script src="js/prizma-juice.js"></script>
+<script src="js/prizmo.js"></script>
 </body>
 </html>

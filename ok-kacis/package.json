@@ -4,7 +4,8 @@
   "private": true,
   "description": "Ok Kaçış bulmaca oyunu: web, iOS ve Android",
   "scripts": {
-    "test": "node test/levels.test.js && node test/i18n.test.js && node test/prizma.test.js",
+    "test": "node test/prizma.test.js && node test/prizmo-i18n.test.js",
+    "e2e": "node test/app.e2e.js",
     "site": "node tools/build-site.js",
     "ios": "cap sync ios",
     "android": "cap sync android"
