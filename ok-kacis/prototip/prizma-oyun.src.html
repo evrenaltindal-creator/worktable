@@ -25,8 +25,8 @@
   --indigo: #4f46e5;
   --violet: #a842ff;
   --magenta: #ff2b85;
-  --mirror: #38bdf8;
-  --mirror-dark: #1d4ed8;
+  --mirror: #c9d3e6;
+  --mirror-dark: #5f6c88;
   --stone: #7c8aa6;
   --bad: #ff3355;
   --tint: #20284a;
@@ -41,14 +41,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #0c0e1d; --surface: #151933; --ink: #f4f7ff; --soft: #9aa8cc; --line: #272e57; --line-strong: #5461a3;
-    --accent: #9b70ff; --blue: #1ab8ff; --teal: #0ee086; --amber: #ff941a; --magenta: #ff4797; --violet: #be66ff; --mirror: #56ccf2; --mirror-dark: #2563eb;
+    --accent: #9b70ff; --blue: #1ab8ff; --teal: #0ee086; --amber: #ff941a; --magenta: #ff4797; --violet: #be66ff; --mirror: #d3dcec; --mirror-dark: #6b7895;
     --stone: #8796b5; --bad: #ff4766; --tint: #1d2445; --cab: #140e33; --cab-2: #2d1f66; --cab-ink: #f8faff; --reel: #f5f8ff; --gold: #ffd426;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #0c0e1d; --surface: #151933; --ink: #f4f7ff; --soft: #9aa8cc; --line: #272e57; --line-strong: #5461a3;
-  --accent: #9b70ff; --blue: #1ab8ff; --teal: #0ee086; --amber: #ff941a; --magenta: #ff4797; --violet: #be66ff; --mirror: #56ccf2; --mirror-dark: #2563eb;
+  --accent: #9b70ff; --blue: #1ab8ff; --teal: #0ee086; --amber: #ff941a; --magenta: #ff4797; --violet: #be66ff; --mirror: #d3dcec; --mirror-dark: #6b7895;
   --stone: #8796b5; --bad: #ff4766; --tint: #1d2445; --cab: #140e33; --cab-2: #2d1f66; --cab-ink: #f8faff; --reel: #f5f8ff; --gold: #ffd426;
   color-scheme: dark;
 }
@@ -166,22 +166,15 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
     0 0 0 2px #140d33,
     0 14px 28px -12px rgba(18, 10, 52, 0.82);
 }
-/* 7 renkli gökkuşağı arcade ampul şeridi */
-.marquee {
-  display: flex; align-items: center; justify-content: space-between; padding: 1px 6px 2px;
-}
-.bulb {
-  width: 8px; height: 8px; border-radius: 50%;
-  animation: bulbPulse 1.5s ease-in-out infinite alternate;
-}
-.bulb.b1 { background: radial-gradient(circle at 35% 35%, #fff, #ff3355 60%); box-shadow: 0 0 8px #ff3355; animation-delay: 0s; }
-.bulb.b2 { background: radial-gradient(circle at 35% 35%, #fff, #ff8400 60%); box-shadow: 0 0 8px #ff8400; animation-delay: 0.2s; }
-.bulb.b3 { background: radial-gradient(circle at 35% 35%, #fff, #ffcc00 60%); box-shadow: 0 0 8px #ffcc00; animation-delay: 0.4s; }
-.bulb.b4 { background: radial-gradient(circle at 35% 35%, #fff, #00d47e 60%); box-shadow: 0 0 8px #00d47e; animation-delay: 0.6s; }
-.bulb.b5 { background: radial-gradient(circle at 35% 35%, #fff, #00b4ff 60%); box-shadow: 0 0 8px #00b4ff; animation-delay: 0.8s; }
-.bulb.b6 { background: radial-gradient(circle at 35% 35%, #fff, #6366f1 60%); box-shadow: 0 0 8px #6366f1; animation-delay: 1.0s; }
-.bulb.b7 { background: radial-gradient(circle at 35% 35%, #fff, #e83cff 60%); box-shadow: 0 0 8px #e83cff; animation-delay: 1.2s; }
-@keyframes bulbPulse { from { opacity: 0.55; transform: scale(0.9); } to { opacity: 1; transform: scale(1.16); } }
+/* Prizma tayfı: durgun ışık şeridi, yalnızca çark durunca ya da ödülde bir kez parlar */
+.marquee { display: flex; align-items: center; gap: 10px; padding: 2px 6px 3px; }
+.spectrum { flex: 1; height: 4px; border-radius: 2px; opacity: 0.6;
+  background: linear-gradient(90deg, #ff3355, #ff8400, #ffcc00, #00d47e, #00b4ff, #6366f1, #d946ef); }
+.spectrum.l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%); mask-image: linear-gradient(90deg, transparent, #000 70%); }
+.spectrum.r { -webkit-mask-image: linear-gradient(270deg, transparent, #000 70%); mask-image: linear-gradient(270deg, transparent, #000 70%); }
+.prism-ico { width: 18px; height: 16px; flex: none; }
+.marquee.lit .spectrum { animation: lit 0.9s ease-out; }
+@keyframes lit { 25% { opacity: 1; filter: brightness(1.7) drop-shadow(0 0 6px #ffffff); } }
 .marquee-title {
   font: 800 0.7rem/1 var(--f-mono); letter-spacing: 0.18em; text-transform: uppercase;
   background: linear-gradient(90deg, #ff7a90, #ffd447, #47f0a8, #47c8ff, #d480ff);
@@ -244,7 +237,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
 }
 .reel::before {
   content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
-  background: linear-gradient(112deg, rgba(255, 255, 255, 0) 24%, rgba(255, 255, 255, 0.52) 36%, rgba(255, 255, 255, 0.08) 44%, rgba(255, 255, 255, 0) 56%);
+  background: linear-gradient(112deg, rgba(255, 255, 255, 0) 26%, rgba(255, 255, 255, 0.2) 36%, rgba(255, 255, 255, 0.04) 44%, rgba(255, 255, 255, 0) 54%);
 }
 .reel::after {
   content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
@@ -394,7 +387,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
   .phone { max-width: 420px; margin-inline: auto; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .shake, .slot-glow, .spinny, .spinny-rev, .trail, .pw.pulse, .bulb { animation: none; }
+  .shake, .slot-glow, .spinny, .spinny-rev, .trail, .pw.pulse, .marquee.lit .spectrum { animation: none; }
   .arrow .aface, .spark, .reel.tease { transition: none; animation: none; }
   .mline { transition: none; }
 }
@@ -435,9 +428,10 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
         </div>
         <div class="cabinet">
           <div class="marquee" aria-hidden="true">
-            <span class="bulb b1"></span><span class="bulb b2"></span><span class="bulb b3"></span>
+            <span class="spectrum l"></span>
+            <svg class="prism-ico" viewBox="0 0 18 16"><path d="M9 1.5 16.5 14.5h-15z" fill="rgba(255,255,255,0.16)" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 4.5 6 12.5" stroke="#ffffff" stroke-width="1" opacity="0.6"/></svg>
             <span class="marquee-title">PRİZMA ÇARK</span>
-            <span class="bulb b4"></span><span class="bulb b5"></span><span class="bulb b6"></span><span class="bulb b7"></span>
+            <span class="spectrum r"></span>
           </div>
           <div class="powers" id="powers"></div>
           <div class="reels-bay">
@@ -605,8 +599,8 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
     }
     if (kind === '.') {
       return `<svg viewBox="0 0 40 40" width="${s}" height="${s}" aria-hidden="true">` +
-        `<rect x="7" y="7" width="26" height="26" rx="7" fill="rgba(99,102,241,0.1)" stroke="#7c8ac4" stroke-width="2" stroke-dasharray="4 4"/>` +
-        `<circle cx="20" cy="20" r="2.4" fill="#7c8ac4" opacity="0.65"/></svg>`;
+        `<rect x="7" y="7" width="26" height="26" rx="7" fill="rgba(49,46,129,0.12)" stroke="#3b4677" stroke-width="2.8" stroke-dasharray="4.5 3.5"/>` +
+        `<circle cx="20" cy="20" r="2.8" fill="#3b4677"/></svg>`;
     }
     if (kind === 'lock') {
       return `<svg viewBox="0 0 40 40" width="${s}" height="${s}" aria-hidden="true"><defs>` +
@@ -617,12 +611,12 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
     }
     const rot = kind === '/' ? 0 : 90;
     return `<svg viewBox="0 0 40 40" width="${s}" height="${s}" aria-hidden="true"><defs>` +
-      `<linearGradient id="im${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="32%" stop-color="#56e0ff"/><stop offset="70%" stop-color="#2563eb"/><stop offset="100%" stop-color="#4f46e5"/></linearGradient></defs>` +
+      `<linearGradient id="im${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="32%" stop-color="#e8edf6"/><stop offset="70%" stop-color="#a7b4cc"/><stop offset="100%" stop-color="#5f6c88"/></linearGradient></defs>` +
       `<g transform="rotate(${rot} 20 20)">` +
-      `<line x1="8.5" y1="32.5" x2="32.5" y2="8.5" stroke="#141e5c" stroke-width="8.5" stroke-linecap="round"/>` +
+      `<line x1="8.5" y1="32.5" x2="32.5" y2="8.5" stroke="#2b3347" stroke-width="8.5" stroke-linecap="round"/>` +
       `<line x1="8" y1="31.5" x2="31.5" y2="8" stroke="url(#im${u})" stroke-width="6.5" stroke-linecap="round"/>` +
       `<line x1="11" y1="27.5" x2="27.5" y2="11" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.94"/>` +
-      `<circle cx="20" cy="20" r="2.7" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/></g></svg>`;
+      `<circle cx="20" cy="20" r="2.7" fill="#ffffff" stroke="#4b5670" stroke-width="1.2"/></g></svg>`;
   }
   document.querySelectorAll('[data-icon]').forEach((node) => { node.outerHTML = icon(node.dataset.icon, 36); });
 
@@ -667,7 +661,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
     rad('trayBed', [['0', '#2f3a6b'], ['0.6', '#212952'], ['1', '#151a38']], 0.35, 0.26, 0.9);
     lin('stoneTop', [['0', '#a4b2cf'], ['0.45', '#7382a3'], ['1', '#475370']], 0.28, 1);
     lin('padTop', [['0', '#ffffff'], ['0.55', '#e8efff'], ['1', '#c6d4f2']], 0.2, 1);
-    lin('mirrorGlass', [['0', '#ffffff'], ['0.26', '#70eeff'], ['0.65', '#1d8cff'], ['1', '#3b24b8']], 0, 1);
+    lin('mirrorGlass', [['0', '#ffffff'], ['0.3', '#eef2f9'], ['0.62', '#b3bfd6'], ['1', '#66738f']], 0, 1);
     lin('brass', [['0', '#9e5800'], ['0.38', '#ffe666'], ['0.68', '#ff9900'], ['1', '#6e3800']], 1, 0);
     rad('bombBall', [['0', '#b2bed9'], ['0.24', '#46506b'], ['0.68', '#1a2030'], ['0.92', '#0a0d17'], ['1', '#45547a']], 0.34, 0.28, 0.68);
     rad('emberGlow', [['0', '#ffffff', 1], ['0.35', '#ffe033', 0.96], ['0.75', '#ff4500', 0.55], ['1', '#ff2200', 0]], 0.5, 0.5, 0.5);
@@ -760,10 +754,10 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
   function mirrorGlyph(parent) {
     const m = el('g', { class: 'mline' }, parent);
     el('line', { x1: -15.5, y1: 22.5, x2: 18.5, y2: -11.5, stroke: '#05081a', 'stroke-width': 8.5, 'stroke-linecap': 'round', opacity: 0.42, filter: 'url(#soft)' }, m);
-    el('line', { x1: -17.5, y1: 20.5, x2: 17.5, y2: -14.5, stroke: '#172566', 'stroke-width': 9.2, 'stroke-linecap': 'round' }, m);
+    el('line', { x1: -17.5, y1: 20.5, x2: 17.5, y2: -14.5, stroke: '#2b3347', 'stroke-width': 9.2, 'stroke-linecap': 'round' }, m);
     el('line', { x1: -17, y1: 17, x2: 17, y2: -17, stroke: 'url(#mirrorGlass)', 'stroke-width': 6.8, 'stroke-linecap': 'round' }, m);
     el('line', { x1: -13.5, y1: 12.2, x2: 12.2, y2: -13.5, stroke: '#ffffff', 'stroke-width': 2.1, 'stroke-linecap': 'round', opacity: 0.95 }, m);
-    el('circle', { r: 3.6, fill: 'url(#chromeCap)', stroke: '#1b2b7a', 'stroke-width': 1 }, m);
+    el('circle', { r: 3.6, fill: 'url(#chromeCap)', stroke: '#2b3347', 'stroke-width': 1 }, m);
     el('circle', { cx: -0.9, cy: -0.9, r: 1.1, fill: '#ffffff', opacity: 0.95 }, m);
     return m;
   }
@@ -1062,7 +1056,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
       const best = Math.max(n + 1, +(store.get('prizma.level') || 1));
       store.set('prizma.level', String(best));
       burst(svg.viewBox.baseVal.width / 2, svg.viewBox.baseVal.height / 2, 'var(--accent)');
-      SND.win(); J.rain(170); J.vibrate([40, 60, 40]);
+      SND.win(); J.rain(170); J.vibrate([40, 60, 40]); lightUp();
       praise(hearts === 3 ? 'Kusursuz!' : 'Seviye tamam!', hearts === 3 ? 'pink' : '', '★'.repeat(hearts) + '☆'.repeat(3 - hearts), 2200);
       say(`Seviye ${n} tamam!`, 'win', { label: 'Sonraki seviye →', onClick: () => start(n + 1) });
       hud(); return;
@@ -1319,6 +1313,11 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
     });
   }
 
+  function lightUp() {
+    const m = document.querySelector('.marquee');
+    if (!m) return;
+    m.classList.remove('lit'); void m.offsetWidth; m.classList.add('lit');
+  }
   function onLand(i, s, target) {
     const r = reels[i];
     SND.stop(i);
@@ -1333,6 +1332,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
       const symEl = r.strip.children[target];
       if (symEl) symEl.classList.add('pop');
       SND.land();
+      lightUp();
       const cab = document.querySelector('.cabinet');
       cab.classList.remove('shake'); void cab.offsetWidth; cab.classList.add('shake');
       const [rx, ry] = centerOf(r.box);
@@ -1369,6 +1369,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
     if (act.length === 3 && act.every((x) => x === act[0]) && act[0] !== '.') {
       spins += 2; notes.push('Üçlü! +2 çevirme');
       praise('ÜÇLÜ!', 'cool', '+2 çevirme', 1500);
+      lightUp();
       SND.win(); J.vibrate([30, 40, 30]);
       reels.forEach((r) => { const [rx, ry] = centerOf(r.box); J.burst(rx, ry, 35, { power: 9 }); shockwave(rx, ry); });
     }
