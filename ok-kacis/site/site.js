@@ -1,4 +1,4 @@
-/* Ok Kaçış tanıtım sitesi: dil seçimi, metinler, mağaza bağlantıları, AdSense ve hareketli arka plan. */
+/* Prizmo tanıtım sitesi: dil seçimi, metinler, mağaza bağlantıları, AdSense ve hareketli arka plan. */
 (function () {
   'use strict';
   var S = window.OK_KACIS_SITE || {};
@@ -98,7 +98,7 @@
       } else node.textContent = '(e-posta: site-ayarlari.js)';
     });
     document.querySelectorAll('.js-dev').forEach(function (node) {
-      node.textContent = S.developerName || 'Ok Kaçış';
+      node.textContent = S.developerName || 'Prizmo';
     });
     document.querySelectorAll('.js-year').forEach(function (node) {
       node.textContent = String(new Date().getFullYear());

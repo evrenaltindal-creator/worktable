@@ -72,13 +72,28 @@ def scrub(text)
   text.to_s.gsub(/[\w.+-]+@[\w-]+(\.[\w-]+)+/, '<e-posta>')
 end
 
+REVIEW_NOTES = <<~NOTES.freeze
+  Prizmo is an original puzzle game designed from scratch. This build replaces our earlier submission
+  (rejected under Guideline 4.3) with a completely new game, new name, new art and new mechanics:
+
+  - Core mechanic: arrows fly and bounce off mirrors (90 degree reflections). An arrow may only leave
+    through a board edge of its own color (one to four edge colors as levels progress).
+  - Numbered mirrors are linked to puzzle reels. The player spins to change mirror orientations and can
+    HOLD reels. Reels only show mirror orientations and puzzle power-ups. There is no betting, no currency,
+    no coins and nothing of real value; spins cannot be bought and are earned only by bouncing arrows.
+  - Prizmo is our own superhero character (original artwork and animations). He arrives with abilities:
+    Rainbow (lifts up to 5 arrows of one color, charged by skilful bounces), Shield (forgives one mistake),
+    Bomb, Ghost and Portal.
+  - Board elements: stones, bomb tiles and portal gates. Levels are generated and verified solvable.
+    There is also a 90-second Time Attack mode.
+  - Works offline. No ads, no in-app purchases, no account or login, no data collection. 7 languages.
+NOTES
+
 def review_info
   keys = { first_name: 'REVIEW_FIRST_NAME', last_name: 'REVIEW_LAST_NAME', phone_number: 'REVIEW_PHONE', email_address: 'REVIEW_EMAIL' }
-  vals = keys.transform_values { |k| ENV[k].to_s.strip }
-  return nil if vals.values.any?(&:empty?)
-  vals.merge(demo_user: '', demo_password: '',
-             notes: 'Offline puzzle game with no ads, no in-app purchases and no data collection. ' \
-                    'No account or login needed. Time attack mode and the leaderboard are in the main menu.')
+  vals = keys.transform_values { |k| ENV[k].to_s.strip }.reject { |_, v| v.empty? }
+  # İletişim bilgileri secret olarak yoksa App Store Connect'te girilmiş olanlar kalır; not her zaman gönderilir.
+  vals.merge(notes: REVIEW_NOTES)
 end
 
 # .p12 içindeki sertifikanın App Store Connect'teki karşılığını seri numarasından bulur
@@ -197,9 +212,7 @@ platform :ios do
       primary_category: 'GAMES', primary_first_sub_category: 'GAMES_PUZZLE', primary_second_sub_category: 'GAMES_CASUAL'
     }
     opts[:copyright] = s['copyright'] unless placeholder?(s['copyright'])
-    review = review_info
-    opts[:app_review_information] = review if review
-    UI.important('REVIEW_* secret\'ları yok; App Review iletişim bilgilerini App Store Connect\'te elle gir.') unless review
+    opts[:app_review_information] = review_info
     deliver(opts)
   end
 

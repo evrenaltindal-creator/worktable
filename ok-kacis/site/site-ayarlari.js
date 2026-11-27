@@ -1,5 +1,5 @@
 /*
- * Ok Kaçış sitesinin TEK ayar dosyası.
+ * Prizmo sitesinin TEK ayar dosyası.
  * Bu dosyayı doldur, sonra "site" klasörünün tamamını sitene yükle
  * (ör. siten.com/ok-kacis/ olacak şekilde). Ayrıntılar: ok-kacis/SITEYE-YUKLE.md
  */

@@ -29,10 +29,9 @@ fs.rmSync(GAME, { recursive: true, force: true });
 copyDir(WWW, GAME);
 const indexPath = path.join(GAME, 'index.html');
 let html = fs.readFileSync(indexPath, 'utf8');
-const hook = '<script src="config.js"></script>';
-if (!html.includes(hook)) throw new Error('index.html içinde config.js satırı bulunamadı');
-html = html.replace(hook, hook + '\n<script src="../site-ayarlari.js"></script>');
-html = html.replace('<link rel="icon" href="icon.svg" type="image/svg+xml">', '<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">');
+const icon = '<link rel="apple-touch-icon" href="img/prizmo-menu.webp">';
+if (!html.includes(icon)) throw new Error('index.html içinde apple-touch-icon satırı bulunamadı');
+html = html.replace(icon, '<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">');
 fs.writeFileSync(indexPath, html);
 
 // 2) Tanıtım metinleri
@@ -41,7 +40,7 @@ const texts = {};
 for (const lang of Object.keys(listing.locales)) {
   const L = listing[lang];
   texts[lang] = {
-    title: 'Ok Kaçış',
+    title: 'Prizmo',
     name: L.name,
     subtitle: L.subtitle,
     promotionalText: L.promotionalText,

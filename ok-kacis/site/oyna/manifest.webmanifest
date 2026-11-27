@@ -1,14 +1,13 @@
 {
-  "name": "Ok Kaçış",
-  "short_name": "Ok Kaçış",
-  "description": "Okları doğru sırayla tahtadan kaçırdığın bir bulmaca oyunu.",
+  "name": "Prizmo",
+  "short_name": "Prizmo",
+  "description": "Mirror and arrow puzzle with a superhero.",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0a1f3a",
-  "theme_color": "#0a1f3a",
-  "lang": "tr",
+  "background_color": "#14103a",
+  "theme_color": "#14103a",
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    { "src": "img/prizmo-menu.webp", "sizes": "480x480", "type": "image/webp", "purpose": "any" }
   ]
 }
