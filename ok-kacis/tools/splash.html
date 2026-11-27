@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Prizmo açılış ekranı (2732×2732). tools/make-identity.js bu sayfanın ekran görüntüsünü alır.
+     Telefon ekranı kareden yalnızca ortadaki dikey şeridi gösterir; içerik ortada kalmalı. -->
+<link rel="stylesheet" href="../www/fonts/fonts.css">
+<style>
+  html, body { margin: 0; width: 1366px; height: 1366px; overflow: hidden; }
+  body { display: grid; place-items: center; background: radial-gradient(ellipse at 50% 42%, #3a2496 0%, #1b1450 38%, #0b0921 78%); }
+  .box { display: grid; justify-items: center; gap: 26px; transform: translateY(-20px); }
+  .ring { width: 330px; height: 330px; border-radius: 50%; padding: 9px; box-sizing: border-box;
+    background: conic-gradient(#ff3355, #ff8400, #ffcc00, #00d47e, #00b4ff, #6366f1, #d946ef, #ff3355);
+    box-shadow: 0 0 70px rgba(168, 66, 255, 0.6); }
+  .ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+  h1 { margin: 0; font: 800 120px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -2px;
+    background: linear-gradient(180deg, #ffffff 0%, #fff3b0 40%, #ffb340 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 6px 0 #b35c00) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.5)); }
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="ring"><img src="../prototip/img/kahraman-ikon-1024.png" alt=""></div>
+    <h1>Prizmo</h1>
+  </div>
+</body>
+</html>
