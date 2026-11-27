@@ -443,7 +443,8 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
             <span class="shield-ico" id="shieldIco" title="Kalkan" hidden><svg viewBox="0 0 20 22" aria-label="Kalkan açık"><path d="M10 1.5 18.5 6.2v9.6L10 20.5 1.5 15.8V6.2z" fill="rgba(127,227,255,0.25)" stroke="#7fe3ff" stroke-width="2" stroke-linejoin="round"/></svg></span>
             <span>Çevirme <b id="spins">0</b></span>
             <span><b id="left">0</b> ok</span>
-            <button class="sound-btn" id="sound" type="button" aria-label="Sesi kapat"></button>
+            <button class="sound-btn" id="music" type="button" aria-label="Müziği kapat"></button>
+          <button class="sound-btn" id="sound" type="button" aria-label="Sesi kapat"></button>
           </div>
           <div class="board-wrap">
             <svg id="board" viewBox="0 0 392 392" role="group" aria-label="Prizma tahtası"></svg>
@@ -664,6 +665,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
         fired = true;
         scene.pulse('255,255,255', 1);
         J.vibrate([30, 50, 30]);
+        MUS.swell(); MUS.intensity(2, 5000);
         if (clip.palms) beamShot(palms(), target, onImpact);
         else { lightUp(); if (onImpact) onImpact(); }
       };
@@ -1333,7 +1335,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
       const best = Math.max(n + 1, +(store.get('prizma.level') || 1));
       store.set('prizma.level', String(best));
       burst(svg.viewBox.baseVal.width / 2, svg.viewBox.baseVal.height / 2, 'var(--accent)');
-      SND.win(); J.rain(170); J.vibrate([40, 60, 40]); lightUp();
+      SND.win(); J.rain(170); J.vibrate([40, 60, 40]); lightUp(); MUS.duck(1.6);
       praise(hearts === 3 ? 'Kusursuz!' : 'Seviye tamam!', hearts === 3 ? 'pink' : '', '★'.repeat(hearts) + '☆'.repeat(3 - hearts), 2200);
       heroFinale();
       let left = 4;
@@ -1349,7 +1351,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
       }, 1000);
       hud(); return;
     }
-    if (hearts <= 0) { SND.lose(); say('Canlar bitti.', 'lose', { label: 'Tekrar dene', onClick: () => start(n) }); hud(); return; }
+    if (hearts <= 0) { SND.lose(); MUS.duck(1.4); say('Canlar bitti.', 'lose', { label: 'Tekrar dene', onClick: () => start(n) }); hud(); return; }
     if (spins <= 0 && !canMove()) {
       if (!freeSpinUsed) {
         say('Çevirme kalmadı.', 'lose', { label: "Prizmo'yu çağır (+3 çevirme)", onClick: () => {
@@ -1442,6 +1444,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
         streak = now - lastExit < 3200 ? streak + 1 : 1;
         lastExit = now;
         SND.exit(streak);
+        if (streak >= 2) MUS.intensity(streak >= 4 ? 2 : 1, 7000);
         const edge = res.pts[res.pts.length - 1];
         const [ex, ey] = toPhone(X(edge.c), Y(edge.r));
         J.burst(ex, ey, 14 + Math.min(streak, 5) * 4, { colors: [cssVar(COLORSETS[L.colors][a.col]), cssVar('gold'), '#ffffff'], power: 5 });
@@ -1601,7 +1604,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
           const u = t / T1;
           y = tease ? (D - crawl) * KA * (u < A ? (u * u) / (2 * A) : u - A / 2) : (D + OVER) * (1 - Math.pow(1 - u, 3));
         } else if (tease && t < T1 + T2) {
-          if (!teasing) { teasing = true; r.box.classList.add('tease'); SND.tease(T2 / 1000); }
+          if (!teasing) { teasing = true; r.box.classList.add('tease'); SND.tease(T2 / 1000); MUS.tension(true); }
           const u = (t - T1) / T2;
           y = D - crawl + (crawl + OVER) * (1 - Math.pow(1 - u, 3));
         } else {
@@ -1619,7 +1622,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
           lastIdx = idx;
           if (teasing) SND.tickSlow(); else if (now - lastTick > 42) { SND.tick(); lastTick = now; }
         }
-        if (done) { r.strip.style.filter = 'none'; r.box.classList.remove('tease'); resolve(); }
+        if (done) { r.strip.style.filter = 'none'; r.box.classList.remove('tease'); if (teasing) MUS.tension(false); resolve(); }
         else requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
@@ -1893,6 +1896,15 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
     $('sound').setAttribute('aria-label', SND.enabled ? 'Sesi kapat' : 'Sesi aç');
   }
   $('sound').addEventListener('click', () => { SND.setEnabled(!SND.enabled); soundIcon(); SND.tap(); });
+  const MUS = J.music;
+  function musicIcon() {
+    $('music').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5l11-2v12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.6" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.6" fill="currentColor"/>' +
+      (MUS.enabled ? '' : '<path d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>') + '</svg>';
+    $('music').setAttribute('aria-label', MUS.enabled ? 'Müziği kapat' : 'Müziği aç');
+  }
+  $('music').addEventListener('click', () => { MUS.setEnabled(!MUS.enabled); musicIcon(); SND.tap(); });
+  document.addEventListener('pointerdown', () => MUS.start());
+  musicIcon();
   document.addEventListener('pointerdown', () => SND.unlock());
   J.attach($('phone'));
   scene = J.scene($('scene'));
