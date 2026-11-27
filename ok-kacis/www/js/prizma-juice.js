@@ -111,6 +111,11 @@ window.Juice = (function () {
       tone({ type: 'sine', f0: NOTES[5], dur: 0.9, vol: 0.12, delay: 0.55 });
       noise({ f0: 6000, f1: 11000, dur: 0.7, vol: 0.06, delay: 0.5 });
     },
+    hero() {
+      noise({ f0: 300, f1: 5200, dur: 0.7, vol: 0.28 });
+      tone({ type: 'sine', f0: 220, f1: 880, dur: 0.6, vol: 0.14 });
+      [0, 4, 7, 9].forEach((s, i) => tone({ type: 'triangle', f0: NOTES[s] * 2, dur: 0.35, vol: 0.08, delay: 0.55 + i * 0.06 }));
+    },
     whir() { noise({ f0: 300, f1: 1400, dur: 0.35, vol: 0.12 }); tone({ type: 'triangle', f0: 140, f1: 420, dur: 0.3, vol: 0.08 }); },
     tickSlow() { tone({ type: 'triangle', f0: 880, dur: 0.06, vol: 0.14 }); noise({ f0: 3000, dur: 0.03, vol: 0.06 }); },
     tease(sec) {

@@ -144,6 +144,14 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
   border-radius: 18px; padding: 1.15rem 1.2rem; display: grid; gap: 0.65rem; max-width: 320px;
   box-shadow: 0 22px 44px -16px rgba(10, 8, 32, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
+.hero-fly { position: absolute; left: 50%; bottom: 0; height: 88%; aspect-ratio: 518 / 760; translate: -50% 0; z-index: 3; pointer-events: none; }
+.hero-fly img { position: relative; width: 100%; height: 100%; display: block;
+  -webkit-mask-image: radial-gradient(ellipse 50% 52% at 50% 48%, #000 58%, transparent 100%); mask-image: radial-gradient(ellipse 50% 52% at 50% 48%, #000 58%, transparent 100%); }
+.hero-rays { position: absolute; left: 50%; top: 28%; width: 190%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0;
+  background: repeating-conic-gradient(from 0deg, #ff3355 0deg 7deg, transparent 7deg 13deg, #ffcc00 13deg 20deg, transparent 20deg 26deg, #00d47e 26deg 33deg, transparent 33deg 39deg, #00b4ff 39deg 46deg, transparent 46deg 52deg, #d946ef 52deg 59deg, transparent 59deg 65deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.6) 30%, transparent 62%); mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.6) 30%, transparent 62%); }
+.intro-face { width: 58px; height: 58px; border-radius: 50%; padding: 3px; object-fit: cover;
+  background: conic-gradient(#ff3355, #ff8400, #ffcc00, #00d47e, #00b4ff, #6366f1, #d946ef, #ff3355); }
 .intro-card .tag { font: 700 0.7rem/1 var(--f-mono); letter-spacing: 0.11em; text-transform: uppercase; color: #6d3df5; }
 .intro-card p { font-size: 0.92rem; line-height: 1.5; }
 .intro-card button {
@@ -416,8 +424,10 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
           <div class="board-wrap">
             <svg id="board" viewBox="0 0 392 392" role="group" aria-label="Prizma tahtası"></svg>
             <div class="praise-layer" id="praise"></div>
+            <div class="hero-fly" id="hero" aria-hidden="true" hidden><div class="hero-rays"></div><img src="img/kahraman-ucan.webp" alt=""></div>
             <div class="intro" id="intro" hidden>
               <div class="intro-card">
+                <img class="intro-face" src="img/kahraman-yuz-256.webp" alt="Prizmo" width="58" height="58">
                 <span class="tag" id="intro-tag">Yeni</span>
                 <h3 id="intro-title"></h3>
                 <p id="intro-text"></p>
@@ -534,6 +544,40 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
     return [r.left - pr.left + r.width / 2, r.top - pr.top + r.height / 2];
   }
   let scene = { pulse() {} };
+  /* Prizmo: büyük anlarda uçarak gelir, prizma renkleri saçar, yukarı uçup gider. */
+  let heroAt = -1e9, heroBusy = false;
+  function heroMoment() {
+    const now = performance.now();
+    if (heroBusy || now - heroAt < 6000 || reduce) return;
+    const hero = $('hero');
+    if (!hero || !hero.animate) return;
+    heroBusy = true; heroAt = now;
+    hero.hidden = false;
+    SND.hero();
+    const D = 2500;
+    const fly = hero.animate([
+      { transform: 'translateY(70%) scale(0.5)', opacity: 0 },
+      { transform: 'translateY(-4%) scale(1.03)', opacity: 1, offset: 0.22, easing: 'ease-out' },
+      { transform: 'translateY(0%) scale(1)', opacity: 1, offset: 0.3, easing: 'ease-in-out' },
+      { transform: 'translateY(-3%) scale(1)', opacity: 1, offset: 0.68, easing: 'cubic-bezier(.5,0,.8,.4)' },
+      { transform: 'translateY(-125%) scale(0.78)', opacity: 0 },
+    ], { duration: D, easing: 'linear' });
+    hero.querySelector('.hero-rays').animate([
+      { opacity: 0, transform: 'rotate(0deg) scale(0.4)' },
+      { opacity: 0.95, transform: 'rotate(40deg) scale(1)', offset: 0.32 },
+      { opacity: 0.7, transform: 'rotate(110deg) scale(1.08)', offset: 0.62 },
+      { opacity: 0, transform: 'rotate(160deg) scale(1.2)' },
+    ], { duration: D, easing: 'linear' });
+    const spray = (count, power) => {
+      const pr = $('phone').getBoundingClientRect(), hr = hero.getBoundingClientRect();
+      const x = hr.left - pr.left + hr.width / 2, y = hr.top - pr.top + hr.height * 0.27;
+      J.burst(x, y, count, { power, spread: Math.PI * 2 });
+      shockwave(x, y, '#ffffff');
+    };
+    setTimeout(() => { spray(110, 11); SND.reward(); J.vibrate([30, 50, 30]); scene.pulse('255,255,255', 1); lightUp(); }, D * 0.3);
+    setTimeout(() => { spray(70, 9); scene.pulse('200,120,255', 0.8); }, D * 0.5);
+    fly.onfinish = () => { hero.hidden = true; heroBusy = false; };
+  }
   function praise(text, kind, sub, ms) {
     scene.pulse(kind === 'cool' ? '50,210,255' : kind === 'pink' ? '255,65,155' : '255,212,45', 0.78);
     const layer = $('praise');
@@ -1058,7 +1102,18 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
       burst(svg.viewBox.baseVal.width / 2, svg.viewBox.baseVal.height / 2, 'var(--accent)');
       SND.win(); J.rain(170); J.vibrate([40, 60, 40]); lightUp();
       praise(hearts === 3 ? 'Kusursuz!' : 'Seviye tamam!', hearts === 3 ? 'pink' : '', '★'.repeat(hearts) + '☆'.repeat(3 - hearts), 2200);
-      say(`Seviye ${n} tamam!`, 'win', { label: 'Sonraki seviye →', onClick: () => start(n + 1) });
+      if (hearts === 3) heroMoment();
+      let left = 4;
+      const label = () => `Sonraki seviye → ${left}`;
+      const go = () => { clearInterval(autoNext); autoNext = 0; start(n + 1); };
+      say(`Seviye ${n} tamam!`, 'win', { label: label(), onClick: go });
+      clearInterval(autoNext);
+      autoNext = setInterval(() => {
+        left--;
+        const b = $('msg').querySelector('button');
+        if (b) b.textContent = label();
+        if (left <= 0) go();
+      }, 1000);
       hud(); return;
     }
     if (hearts <= 0) { SND.lose(); say('Canlar bitti.', 'lose', { label: 'Tekrar dene', onClick: () => start(n) }); hud(); return; }
@@ -1129,6 +1184,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
         a.node.remove();
         st.arrows = st.arrows.filter((x) => x !== a);
         const broke = res.events.filter((e) => e.type === 'breakArrow').length;
+        const smashed = res.events.filter((e) => e.type === 'breakStone').length;
         const now = performance.now();
         streak = now - lastExit < 3200 ? streak + 1 : 1;
         lastExit = now;
@@ -1147,6 +1203,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
           if (streak >= 4 || broke >= 2 || res.bounces >= 3) { const [cx0, cy0] = toPhone(svg.viewBox.baseVal.width / 2, svg.viewBox.baseVal.height * 0.44); J.burst(cx0, cy0, 50, { power: 8 }); }
           J.vibrate(25);
         }
+        if (st.arrows.length && (broke >= 1 || smashed >= 2 || streak >= 5)) heroMoment();
         if (res.bounces > 0) {
           spins++;
           const last = res.pts[res.pts.length - 1];
@@ -1370,6 +1427,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
       spins += 2; notes.push('Üçlü! +2 çevirme');
       praise('ÜÇLÜ!', 'cool', '+2 çevirme', 1500);
       lightUp();
+      heroMoment();
       SND.win(); J.vibrate([30, 40, 30]);
       reels.forEach((r) => { const [rx, ry] = centerOf(r.box); J.burst(rx, ry, 35, { power: 9 }); shockwave(rx, ry); });
     }
@@ -1411,7 +1469,9 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
   }
 
   /* ---------- seviye ---------- */
+  let autoNext = 0;
   function start(level) {
+    if (autoNext) { clearInterval(autoNext); autoNext = 0; }
     n = Math.max(1, level | 0);
     L = Prizma.generate(n);
     st = Prizma.newState(L);
@@ -1459,12 +1519,13 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
   document.addEventListener('pointerdown', () => SND.unlock());
   J.attach($('phone'));
   scene = J.scene($('scene'));
+  { const pre = new Image(); pre.src = $('hero').querySelector('img').src; }
   soundIcon();
   $('spin').addEventListener('click', spin);
   $('restart').addEventListener('click', () => start(n));
   $('preview').addEventListener('change', clearPath);
   $('intro-ok').addEventListener('click', () => { $('intro').hidden = true; });
-  window.__prizma = { start, debugSlots(cfg) { st.slotState = cfg.slice(); syncSlots(); }, get state() { return { n, arrows: st.arrows.length, spins, hearts, inv: { ...inv }, slotState: st.slotState.slice(), solution: L.solution }; } };
+  window.__prizma = { start, hero: () => heroMoment(), debugSlots(cfg) { st.slotState = cfg.slice(); syncSlots(); }, get state() { return { n, arrows: st.arrows.length, spins, hearts, inv: { ...inv }, slotState: st.slotState.slice(), solution: L.solution }; } };
   start(1);
 })();
 </script>
