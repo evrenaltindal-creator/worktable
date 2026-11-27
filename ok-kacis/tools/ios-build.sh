@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ok Kaçış iOS uygulamasını arşivler, dağıtım sertifikasıyla imzalar, doğrular ve
+# Prizmo iOS uygulamasını arşivler, dağıtım sertifikasıyla imzalar, doğrular ve
 # App Store Connect'e yükler. fastlane'in "build" işi çağırır (yalnızca macOS + Xcode).
 # Kullanım: tools/ios-build.sh <bundle-id> <sürüm> <derleme-numarası> <profil-uuid> [upload|no-upload]
 # Ortam: APPLE_TEAM_ID, IOS_DISTRIBUTION_P12 (base64), IOS_P12_PASSWORD, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8
@@ -90,7 +90,7 @@ echo "IPA hazır: $(basename "$IPA") ($(du -h "$IPA" | cut -f1))"
 
 if [ "$MODE" != upload ]; then
   echo "Yükleme atlandı (App Store Connect'te uygulama kaydı yok). Derleme ve imza doğrulandı."
-  [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "### Derlendi ve imzalandı (yüklenmedi): Ok Kaçış $VERSION ($BUILD)" >> "$GITHUB_STEP_SUMMARY"
+  [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "### Derlendi ve imzalandı (yüklenmedi): Prizmo $VERSION ($BUILD)" >> "$GITHUB_STEP_SUMMARY"
   exit 0
 fi
 
@@ -98,7 +98,7 @@ echo "== App Store Connect'e yükle"
 mkdir -p "$KEY_DIR"
 printf '%s\n' "$ASC_KEY_P8" > "$KEY"
 xcrun altool --upload-app --type ios --file "$IPA" --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
-echo "Yüklendi: Ok Kaçış $VERSION ($BUILD). Apple işledikten sonra (15-30 dk) TestFlight'ta görünür."
+echo "Yüklendi: Prizmo $VERSION ($BUILD). Apple işledikten sonra (15-30 dk) TestFlight'ta görünür."
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
-  echo "### Yüklendi: Ok Kaçış $VERSION (derleme $BUILD)" >> "$GITHUB_STEP_SUMMARY"
+  echo "### Yüklendi: Prizmo $VERSION (derleme $BUILD)" >> "$GITHUB_STEP_SUMMARY"
 fi
