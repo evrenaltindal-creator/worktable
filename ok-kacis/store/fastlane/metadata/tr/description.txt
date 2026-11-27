@@ -1,13 +1,23 @@
-Ok Kaçış, her hamlenin önemli olduğu sakin ama sürükleyici bir bulmaca oyunu.
+Prizmo, ışığın ve aynaların bulmacası. Tahtadaki her oku doğru yoldan dışarı çıkar; yardıma ihtiyacın olduğunda süper kahraman Prizmo uçarak gelir.
 
-Tahtada kıvrılan oklar var. Bir oka dokun: önü boşsa kayıp tahtadan kaçar. Önünde başka bir ok varsa çarpar ve bir can gider. Doğru sırayı bul ve tahtayı temizle.
+NASIL OYNANIR
+Bir oka dokun: baktığı yöne gider, aynalara çarpınca 90° döner. Ok yalnızca kendi rengindeki kenardan çıkabilir. Başka bir oka, taşa ya da yanlış renkteki kenara çarparsa can gider.
 
-ÖZELLİKLER
-• Sonsuz seviye: tahtalar giderek büyür, oklar birbirine kenetlenir. Her seviye çözülebilir.
-• Zamana karşı: 60 saniyeyle başla, temizlediğin her tahta +8 saniye kazandırır. Rekorunu kır.
-• Kombo: hızlı ve doğru hamlelerle çarpanı x5'e kadar yükselt.
-• Skor tablosu: en iyi skorların cihazında saklanır.
-• İpucu: takıldığında önü açık bir oku gösterir.
-• Açık ve koyu tema, 7 dil, internetsiz oynanır.
+ÇARKLA YÖNETİLEN AYNALAR
+Numaralı aynalar alttaki çarklara bağlı. Çarkları çevir, aynaların yönünü değiştir, işine yarayan çarkı TUT ile sabitle. Aynadan sekerek çıkan her ok yeni bir çevirme kazandırır. Bahis, para ya da jeton yok: çark bir bulmaca aracı.
 
-Kısa molalar için ideal: bir seviye çoğu zaman bir dakikadan kısa sürer.
+SÜPER KAHRAMAN PRİZMO
+• Gökkuşağı: aynadan sekerek çıkardığın oklar prizma gücünü doldurur. Dolunca Prizmo gelir ve seçtiğin renkteki okları uçurur.
+• Kalkan: canın azalınca Prizmo kalkan açar, bir hatanı affeder.
+• Bomba, görünmezlik ve portal: taşları kır, engellerden geç, oku doğrudan kendi kenarından çıkar.
+
+ADIM ADIM ZORLAŞIR
+İlk bölümler tek renkle başlar; sonra iki, üç ve dört renkli kenarlar, taşlar, bomba kareleri, portal kapıları ve 7×7 tahtalar gelir. Her yeni öğeyi Prizmo kısa bir kartla tanıtır. Her bölüm bilgisayarla doğrulanmış olarak çözülebilir.
+
+ZAMANA KARŞI
+90 saniyede olabildiğince çok tahtayı temizle. Temizlediğin her tahta +10 saniye, her hata −3 saniye. Rekorunu kır.
+
+VE DAHASI
+• Seri yaptıkça yükselen övgüler, konfeti ve oyunla birlikte değişen müzik
+• 7 dil: Türkçe, İngilizce, Portekizce, Almanca, Fransızca, Japonca, Korece
+• İnternetsiz oynanır; reklam yok, satın alma yok, veri toplanmaz

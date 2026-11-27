@@ -1581,6 +1581,11 @@
       fill() { addMeter(100); },
       failing() { const x = st.arrows.find((q) => !Prizma.trace(L, st, q).ok); return x ? x.id : null; },
       debugSlots(cfg) { st.slotState = cfg.slice(); syncSlots(); },
+      bouncer() {
+        let best = null, most = -1;
+        for (const a of st.arrows) { const r = Prizma.trace(L, st, a); if (r.ok && r.bounces > most) { most = r.bounces; best = a.id; } }
+        return best;
+      },
       setTime(sec) { timeLeft = sec; renderTimer(); },
       get state() { return { n, mode, score, timeLeft, arrows: st.arrows.length, spins, hearts, inv: { ...inv }, slotState: st.slotState.slice(), solution: L.solution }; },
     };

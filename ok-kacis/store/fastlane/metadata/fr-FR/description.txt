@@ -1,13 +1,23 @@
-Ok Kaçış est un casse-tête calme mais prenant, où chaque coup compte.
+Prizmo est un casse-tête de lumière et de miroirs. Fais sortir chaque flèche du plateau par le bon chemin et, quand tu as besoin d'aide, le super-héros Prizmo arrive en volant.
 
-Le plateau est rempli de flèches sinueuses. Touche-en une : si son chemin est libre, elle glisse hors du plateau. Si une autre flèche bloque le passage, elle la percute et tu perds une vie. Trouve le bon ordre et vide le plateau.
+COMMENT JOUER
+Touche une flèche : elle part dans sa direction et tourne de 90° sur un miroir. Une flèche ne sort que par un bord de sa couleur. Heurter une autre flèche, une pierre ou le mauvais bord coûte un cœur.
 
-FONCTIONNALITÉS
-• Niveaux infinis : les plateaux grandissent et les flèches s’imbriquent de plus en plus. Chaque niveau a une solution.
-• Contre la montre : commence avec 60 secondes, chaque plateau vidé rapporte +8 secondes. Bats ton record.
-• Combos : des coups rapides et justes font grimper le multiplicateur jusqu’à x5.
-• Classement : tes meilleurs scores restent sur ton appareil.
-• Indices : bloqué ? Un indice montre une flèche dont le chemin est libre.
-• Thème clair et sombre, 7 langues, jouable hors ligne.
+DES MIROIRS SUR ROULEAUX
+Les miroirs numérotés sont reliés aux rouleaux. Lance les rouleaux pour tourner les miroirs et GARDE le rouleau utile. Chaque flèche sortie après un rebond donne un nouveau tour. Pas de mise, pas d'argent, pas de jetons : les rouleaux sont un outil de casse-tête.
 
-Idéal pour les petites pauses : la plupart des niveaux durent moins d’une minute.
+LE SUPER-HÉROS PRIZMO
+• Arc-en-ciel : les flèches sorties en rebondissant remplissent le pouvoir du prisme. Quand il est plein, Prizmo arrive et emporte les flèches de la couleur choisie.
+• Bouclier : quand il te reste peu de cœurs, Prizmo lève un bouclier et pardonne une erreur.
+• Bombe, fantôme et portail : brise les pierres, traverse les obstacles, fais sortir une flèche directement par son bord.
+
+PAS À PAS
+Les premiers niveaux n'ont qu'une couleur ; viennent ensuite des bords à deux, trois et quatre couleurs, des pierres, des cases bombe, des portes et des plateaux 7×7. Prizmo présente chaque nouveauté avec une courte carte. Chaque niveau est vérifié et a une solution.
+
+CONTRE LA MONTRE
+Vide un maximum de plateaux en 90 secondes. Chaque plateau vidé +10 secondes, chaque erreur −3 secondes. Bats ton record.
+
+ET AUSSI
+• Des félicitations qui montent avec les séries, des confettis et une musique qui réagit à ton jeu
+• 7 langues : français, anglais, turc, portugais, allemand, japonais, coréen
+• Fonctionne hors ligne ; sans publicité, sans achats, sans collecte de données

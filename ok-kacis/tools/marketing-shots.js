@@ -21,10 +21,10 @@ const RAW = path.join(ROOT, 'store', 'raw-screenshots');
 const OUT = path.join(ROOT, 'store', 'fastlane', 'screenshots');
 const FONTS = 'file://' + path.join(ROOT, 'www', 'fonts', 'fonts.css');
 const listing = JSON.parse(fs.readFileSync(path.join(ROOT, 'store', 'listing.json'), 'utf8'));
-const RAW_FILES = ['1-combo.jpg', '2-time-attack.jpg', '3-perfect.jpg', '4-record.jpg'];
+const RAW_FILES = ['1-hero.jpg', '2-mirror.jpg', '3-reels.jpg', '4-rainbow.jpg', '5-menu.jpg'];
 // başlıkta "\n" elle satır kırar (Japoncada kelime ortasından bölünmesin diye)
 // her görselin vurgu rengi (oyunun koyu tema paletinden)
-const ACCENTS = ['#3ee0b0', '#ff6f8e', '#ffd24a', '#d7a6ff'];
+const ACCENTS = ['#ffd426', '#47f0a8', '#7fd3ff', '#ff8cc6', '#d9a3ff'];
 const CJK = { ja: 'Noto+Sans+JP:wght@500;700;900', ko: 'Noto+Sans+KR:wght@500;700;900' };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -34,15 +34,15 @@ function page(lang, i) {
   const accent = ACCENTS[i];
   const shot = 'file://' + path.join(RAW, listing.locales[lang], RAW_FILES[i]);
   const cjk = CJK[lang] ? `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${CJK[lang]}&display=swap">` : '';
-  // arka plandaki büyük, silik oklar (oyunun simgesindeki kıvrık ok biçimi)
+  // arka plandaki büyük, silik prizmalar (oyunun ışık teması)
   const arrows = [
-    { x: -60, y: 2180, s: 1.5, r: -8, c: '#ffd24a', o: 0.1 },
-    { x: 980, y: 1500, s: 1.1, r: 90, c: accent, o: 0.12 },
-    { x: 880, y: 140, s: 0.8, r: 0, c: '#8cc6ff', o: 0.1 },
+    { x: -80, y: 2120, s: 1.6, r: -12, c: '#ffcc00', o: 0.12 },
+    { x: 980, y: 1460, s: 1.1, r: 18, c: accent, o: 0.14 },
+    { x: 900, y: 120, s: 0.8, r: -6, c: '#7fd3ff', o: 0.12 },
   ]
     .map(
       (a) =>
-        `<svg class="deco" style="left:${a.x}px;top:${a.y}px;transform:scale(${a.s}) rotate(${a.r}deg);opacity:${a.o}" viewBox="0 0 1024 1024" width="420" height="420"><path d="M256 832V576H512V320H688" fill="none" stroke="${a.c}" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/><path d="M676 188L884 320L676 452Z" fill="${a.c}" stroke="${a.c}" stroke-width="40" stroke-linejoin="round"/></svg>`
+        `<svg class="deco" style="left:${a.x}px;top:${a.y}px;transform:scale(${a.s}) rotate(${a.r}deg);opacity:${a.o}" viewBox="0 0 400 360" width="420" height="380"><path d="M200 20L380 340H20Z" fill="none" stroke="${a.c}" stroke-width="22" stroke-linejoin="round"/><path d="M200 120L120 300" stroke="${a.c}" stroke-width="12" stroke-linecap="round" opacity=".6"/></svg>`
     )
     .join('');
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
@@ -50,13 +50,13 @@ function page(lang, i) {
 <style>
   html,body{margin:0;width:1320px;height:2868px;overflow:hidden}
   body{position:relative;background:
-      radial-gradient(1200px 900px at 18% 8%, #21528c 0%, rgba(33,82,140,0) 70%),
+      radial-gradient(1200px 900px at 18% 8%, #4a2fb4 0%, rgba(74,47,180,0) 70%),
       radial-gradient(1100px 1100px at 95% 70%, ${accent}33 0%, rgba(0,0,0,0) 65%),
-      linear-gradient(180deg,#0e2a4d 0%,#0a1f3a 100%);
+      linear-gradient(180deg,#1f1658 0%,#0d0a26 100%);
     font-family:"Bricolage Grotesque","Noto Sans JP","Noto Sans KR","Hiragino Sans","Apple SD Gothic Neo",system-ui,sans-serif;color:#f1f6ff}
   .grid{position:absolute;inset:0;background:
-      repeating-linear-gradient(0deg, rgba(140,198,255,.07) 0 3px, transparent 3px 120px),
-      repeating-linear-gradient(90deg, rgba(140,198,255,.07) 0 3px, transparent 3px 120px)}
+      repeating-linear-gradient(0deg, rgba(190,170,255,.06) 0 3px, transparent 3px 120px),
+      repeating-linear-gradient(90deg, rgba(190,170,255,.06) 0 3px, transparent 3px 120px)}
   .deco{position:absolute;transform-origin:center}
   :lang(ko) h1, :lang(ko) p{word-break:keep-all}
   .head{position:absolute;left:100px;right:100px;top:150px}
@@ -64,14 +64,14 @@ function page(lang, i) {
   .mark{display:block;width:300px;height:44px;margin:42px 0 34px}
   p{margin:0;font-family:"JetBrains Mono","Noto Sans JP","Noto Sans KR",monospace;font-weight:700;font-size:50px;line-height:1.3;color:${accent};text-wrap:balance}
   .phone{position:absolute;left:150px;width:1020px;top:820px;padding:24px;border-radius:120px;background:#06101f;
-    box-shadow:0 0 0 6px #23456f, 0 60px 120px rgba(0,0,0,.55)}
+    box-shadow:0 0 0 6px #4b3aa8, 0 0 90px rgba(168,66,255,.45), 0 60px 120px rgba(0,0,0,.55)}
   .phone img{display:block;width:100%;height:auto;border-radius:98px}
 </style></head><body>
 <div class="grid"></div>${arrows}
 <div class="head" id="head">
   <h1 id="t">${esc(title).replace(/\n/g, '<br>')}</h1>
-  <svg class="mark" viewBox="0 0 300 44" aria-hidden="true"><path d="M6 32H120V12H252" fill="none" stroke="${accent}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M246 2L290 12L246 24Z" fill="${accent}" stroke="${accent}" stroke-width="6" stroke-linejoin="round"/></svg>
-  <p>${esc(sub)}</p>
+  <svg class="mark" viewBox="0 0 300 44" aria-hidden="true"><defs><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#ff3355"/><stop offset=".33" stop-color="#ffcc00"/><stop offset=".66" stop-color="#00d47e"/><stop offset="1" stop-color="#a842ff"/></linearGradient></defs><path d="M6 22H294" stroke="url(#rb)" stroke-width="12" stroke-linecap="round"/></svg>
+  <p>${esc(sub).replace(/\n/g, '<br>')}</p>
 </div>
 <div class="phone" id="phone"><img src="${shot}" alt=""></div>
 </body></html>`;

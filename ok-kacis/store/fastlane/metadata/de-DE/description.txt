@@ -1,13 +1,23 @@
-Ok Kaçış ist ein ruhiges, aber fesselndes Rätselspiel, in dem jeder Zug zählt.
+Prizmo ist ein Rätsel aus Licht und Spiegeln. Führe jeden Pfeil auf dem richtigen Weg vom Brett, und wenn du Hilfe brauchst, fliegt Superheld Prizmo herbei.
 
-Auf dem Brett liegen verschlungene Pfeile. Tippe einen an: Ist sein Weg frei, gleitet er vom Brett. Steht ein anderer Pfeil im Weg, prallt er dagegen und du verlierst ein Leben. Finde die richtige Reihenfolge und räum das Brett ab.
+SO WIRD GESPIELT
+Tippe einen Pfeil an: Er fliegt in seine Richtung und dreht sich am Spiegel um 90°. Ein Pfeil kommt nur über einen Rand seiner Farbe hinaus. Ein anderer Pfeil, ein Stein oder der falsche Rand kosten ein Herz.
 
-FUNKTIONEN
-• Endlos viele Level: Die Bretter wachsen, die Pfeile verhaken sich immer stärker. Jedes Level ist lösbar.
-• Gegen die Zeit: Starte mit 60 Sekunden, jedes geräumte Brett bringt +8 Sekunden. Knack deinen Rekord.
-• Kombos: Schnelle, richtige Züge treiben den Multiplikator bis x5.
-• Bestenliste: Deine besten Ergebnisse bleiben auf deinem Gerät.
-• Tipps: Festgefahren? Ein Tipp zeigt einen Pfeil mit freiem Weg.
-• Helles und dunkles Design, 7 Sprachen, offline spielbar.
+SPIEGEL AUF WALZEN
+Die nummerierten Spiegel hängen an den Walzen. Drehe die Walzen, um die Spiegel zu wenden, und HALTE die Walze, die dir hilft. Jeder abgeprallte Pfeil bringt eine neue Drehung. Keine Einsätze, kein Geld, keine Münzen: Die Walzen sind ein Rätselwerkzeug.
 
-Ideal für kurze Pausen: Die meisten Level dauern weniger als eine Minute.
+SUPERHELD PRIZMO
+• Regenbogen: Abgeprallte Pfeile füllen die Prismakraft. Ist sie voll, kommt Prizmo und trägt die Pfeile der gewählten Farbe davon.
+• Schild: Bei wenigen Herzen hebt Prizmo einen Schild und verzeiht einen Fehler.
+• Bombe, Geist und Portal: Steine zerschlagen, Hindernisse durchqueren, einen Pfeil direkt über seinen Rand schicken.
+
+SCHRITT FÜR SCHRITT
+Die ersten Level haben eine Farbe; dann folgen zwei-, drei- und vierfarbige Ränder, Steine, Bombenfelder, Portaltore und 7×7-Bretter. Prizmo stellt jedes neue Element mit einer kurzen Karte vor. Jedes Level ist nachweislich lösbar.
+
+GEGEN DIE ZEIT
+Räume in 90 Sekunden so viele Bretter wie möglich. Jedes geräumte Brett +10 Sekunden, jeder Fehler −3 Sekunden. Knacke deinen Rekord.
+
+UND MEHR
+• Steigendes Lob für Serien, Konfetti und Musik, die auf dein Spiel reagiert
+• 7 Sprachen: Deutsch, Englisch, Türkisch, Portugiesisch, Französisch, Japanisch, Koreanisch
+• Spielbar offline; keine Werbung, keine Käufe, keine Datenerfassung

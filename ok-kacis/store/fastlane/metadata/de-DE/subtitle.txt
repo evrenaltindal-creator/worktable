@@ -1,1 +1,1 @@
-Schieb alle Pfeile vom Brett
+Pfeil- und Spiegel-Logikrätsel

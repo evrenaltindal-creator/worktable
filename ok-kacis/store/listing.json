@@ -10,429 +10,457 @@
     "ko": "ko"
   },
   "tr": {
-    "name": "Ok Kaçış: Ok Bulmacası",
-    "subtitle": "Okları sırayla tahtadan kaçır",
-    "promotionalText": "Bir oka dokun, önü boşsa kaçar. Doğru sırayı bul, kombo yap, zamana karşı rekor kır. Sonsuz seviye, 7 dil, internetsiz oyna.",
-    "keywords": "zeka,akıl,mantık,beyin,puzzle,internetsiz,çevrimdışı,labirent,oyun,yön,kafa,rahatlatıcı,kombo,süre",
-    "description": "Ok Kaçış, her hamlenin önemli olduğu sakin ama sürükleyici bir bulmaca oyunu.\n\nTahtada kıvrılan oklar var. Bir oka dokun: önü boşsa kayıp tahtadan kaçar. Önünde başka bir ok varsa çarpar ve bir can gider. Doğru sırayı bul ve tahtayı temizle.\n\nÖZELLİKLER\n• Sonsuz seviye: tahtalar giderek büyür, oklar birbirine kenetlenir. Her seviye çözülebilir.\n• Zamana karşı: 60 saniyeyle başla, temizlediğin her tahta +8 saniye kazandırır. Rekorunu kır.\n• Kombo: hızlı ve doğru hamlelerle çarpanı x5'e kadar yükselt.\n• Skor tablosu: en iyi skorların cihazında saklanır.\n• İpucu: takıldığında önü açık bir oku gösterir.\n• Açık ve koyu tema, 7 dil, internetsiz oynanır.\n\nKısa molalar için ideal: bir seviye çoğu zaman bir dakikadan kısa sürer.",
+    "name": "Prizmo: Kahramanın Zeka Oyunu",
+    "subtitle": "Ayna ve ok mantık bulmacası",
+    "promotionalText": "Okları aynalardan sektir, her birini kendi rengindeki kenardan çıkar. Zor anlarda süper kahraman Prizmo gelir: gökkuşağı, kalkan, bomba!",
+    "keywords": "bulmaca,iq,beyin,lazer,ışık,prizma,yansıma,kahraman,renk,çevrimdışı,internetsiz,akıl,strateji",
+    "description": "Prizmo, ışığın ve aynaların bulmacası. Tahtadaki her oku doğru yoldan dışarı çıkar; yardıma ihtiyacın olduğunda süper kahraman Prizmo uçarak gelir.\n\nNASIL OYNANIR\nBir oka dokun: baktığı yöne gider, aynalara çarpınca 90° döner. Ok yalnızca kendi rengindeki kenardan çıkabilir. Başka bir oka, taşa ya da yanlış renkteki kenara çarparsa can gider.\n\nÇARKLA YÖNETİLEN AYNALAR\nNumaralı aynalar alttaki çarklara bağlı. Çarkları çevir, aynaların yönünü değiştir, işine yarayan çarkı TUT ile sabitle. Aynadan sekerek çıkan her ok yeni bir çevirme kazandırır. Bahis, para ya da jeton yok: çark bir bulmaca aracı.\n\nSÜPER KAHRAMAN PRİZMO\n• Gökkuşağı: aynadan sekerek çıkardığın oklar prizma gücünü doldurur. Dolunca Prizmo gelir ve seçtiğin renkteki okları uçurur.\n• Kalkan: canın azalınca Prizmo kalkan açar, bir hatanı affeder.\n• Bomba, görünmezlik ve portal: taşları kır, engellerden geç, oku doğrudan kendi kenarından çıkar.\n\nADIM ADIM ZORLAŞIR\nİlk bölümler tek renkle başlar; sonra iki, üç ve dört renkli kenarlar, taşlar, bomba kareleri, portal kapıları ve 7×7 tahtalar gelir. Her yeni öğeyi Prizmo kısa bir kartla tanıtır. Her bölüm bilgisayarla doğrulanmış olarak çözülebilir.\n\nZAMANA KARŞI\n90 saniyede olabildiğince çok tahtayı temizle. Temizlediğin her tahta +10 saniye, her hata −3 saniye. Rekorunu kır.\n\nVE DAHASI\n• Seri yaptıkça yükselen övgüler, konfeti ve oyunla birlikte değişen müzik\n• 7 dil: Türkçe, İngilizce, Portekizce, Almanca, Fransızca, Japonca, Korece\n• İnternetsiz oynanır; reklam yok, satın alma yok, veri toplanmaz",
     "web": {
-      "lead": "Bir oka dokun. Önü boşsa kayıp kaçar, önü kapalıysa çarpar. Doğru sırayı bul, tahtayı temizle.",
+      "lead": "Okları aynalardan sektir, her birini kendi rengindeki kenardan çıkar. Zor anlarda süper kahraman Prizmo yardıma gelir.",
       "play": "Tarayıcıda oyna",
       "appStore": "App Store'dan indir",
       "googlePlay": "Google Play'den indir",
       "soon": "iPhone uygulaması çok yakında",
-      "featuresTitle": "Neden Ok Kaçış?",
+      "featuresTitle": "Neden Prizmo?",
       "features": [
         [
-          "Sonsuz seviye",
-          "Tahtalar büyür, oklar birbirine kenetlenir. Her seviye çözülebilir."
+          "Aynalar ve renkler",
+          "Oklar aynalardan seker ve yalnızca kendi rengindeki kenardan çıkar."
         ],
         [
-          "Zamana karşı",
-          "60 saniyeyle başla, her temiz tahta +8 saniye. Rekorunu kır."
+          "Çarkla yönetilen aynalar",
+          "Çarkları çevir, aynaları döndür, işine yarayanı sabitle."
         ],
         [
-          "Kombo ve patlamalar",
-          "Hızlı ve doğru hamlelerle çarpanı x5'e kadar yükselt."
+          "Süper kahraman Prizmo",
+          "Gökkuşağı, kalkan, bomba: büyük anlarda uçarak gelir."
         ],
         [
           "7 dil, internetsiz",
-          "Türkçe, İngilizce, Portekizce, Almanca, Fransızca, Japonca, Korece."
+          "Reklamsız, satın almasız; Türkçe dahil 7 dilde."
         ]
       ],
       "howTitle": "Nasıl oynanır?",
       "how": [
-        "Önü tahtanın kenarına kadar boş olan bir oka dokun.",
-        "Ok kayıp çıkar. Önü kapalı bir oka dokunursan çarpar ve bir can gider.",
-        "Bütün okları çıkar, yıldızları topla, sonraki tahtaya geç."
+        "Bir oka dokun: baktığı yöne gider, aynalardan seker.",
+        "Ok yalnızca kendi rengindeki kenardan çıkabilir; yanlış yere çarparsa can gider.",
+        "Çarkı çevirip aynaları ayarla, bütün okları çıkar, sonraki bölüme geç."
       ],
       "privacy": "Gizlilik politikası",
       "contact": "İletişim",
-      "promoTitle": "Yeni oyunumuz: Ok Kaçış",
-      "promoText": "Okları doğru sırayla tahtadan kaçır. Ücretsiz bulmaca oyunu."
+      "promoTitle": "Yeni oyunumuz: Prizmo",
+      "promoText": "Aynalı ok bulmacası ve süper kahraman Prizmo. Ücretsiz, reklamsız."
     },
     "shots": [
       [
-        "Kombo yap, puanı katla!",
-        "Hızlı ve doğru hamleler çarpanı x5'e çıkarır"
+        "Prizmo yardıma geliyor!",
+        "Bomba, gökkuşağı, kalkan: büyük anlarda o gelir"
       ],
       [
-        "Zamana karşı yarış",
-        "Temizlediğin her tahta +8 saniye"
+        "Aynalardan sektir",
+        "Her ok kendi rengindeki kenardan çıkmalı"
       ],
       [
-        "Tahtayı kusursuz temizle",
-        "Sonsuz seviye, hepsi çözülebilir"
+        "Çarkı çevir, aynaları ayarla",
+        "İşine yarayan çarkı TUT ile sabitle"
       ],
       [
-        "Rekorunu kır",
-        "Skor tablosunda zirveye çık"
+        "Gökkuşağını çağır",
+        "Bir renkteki okları tek seferde uçur"
+      ],
+      [
+        "Kahramanın zeka oyunu",
+        "Adım adım zorlaşan yüzlerce bölüm"
       ]
     ]
   },
   "en": {
-    "name": "Ok Kaçış: Arrow Puzzle",
-    "subtitle": "Slide every arrow off the grid",
-    "promotionalText": "Tap an arrow and it slides out if the path is clear. Find the right order, chain combos and beat your best in time attack. Endless levels, 7 languages, plays offline.",
-    "keywords": "escape,brain,teaser,logic,maze,unblock,offline,relax,mind,iq,game,free,direction,line,tap,casual",
-    "description": "Ok Kaçış is a calm but gripping puzzle game where every move counts.\n\nThe board is full of bending arrows. Tap one: if its path is clear, it slides off the board. If another arrow is in the way, it crashes and you lose a heart. Find the right order and clear the board.\n\nFEATURES\n• Endless levels: boards grow and the arrows lock together tighter. Every level is solvable.\n• Time attack: start with 60 seconds and earn +8 seconds for every board you clear. Beat your record.\n• Combos: quick, correct moves push your multiplier up to x5.\n• Leaderboard: your best scores are kept on your device.\n• Hints: stuck? A hint shows an arrow with a clear path.\n• Light and dark themes, 7 languages, plays offline.\n\nGreat for short breaks: most levels take less than a minute.",
+    "name": "Prizmo: The Hero's Mind Game",
+    "subtitle": "Mirror & arrow logic puzzle",
+    "promotionalText": "Bounce arrows off mirrors and send each one out through an edge of its own color. When it gets tough, superhero Prizmo flies in: rainbow, shield, bomb!",
+    "keywords": "brain,iq,laser,light,prism,reflect,beam,superhero,color,offline,ricochet,teaser,strategy,riddle",
+    "description": "Prizmo is a puzzle of light and mirrors. Guide every arrow off the board along the right path, and when you need help, the superhero Prizmo flies in.\n\nHOW TO PLAY\nTap an arrow: it flies the way it points and turns 90° when it hits a mirror. An arrow can only leave through an edge of its own color. Hitting another arrow, a stone or the wrong edge costs a heart.\n\nMIRRORS ON REELS\nNumbered mirrors are linked to the reels below. Spin the reels to turn the mirrors and HOLD the reel that helps you. Every arrow that bounces out earns a new spin. No bets, no money, no coins: the reels are a puzzle tool.\n\nSUPERHERO PRIZMO\n• Rainbow: arrows that bounce out fill the prism power. When it's full, Prizmo arrives and lifts away the arrows of the color you choose.\n• Shield: when you're low on hearts, Prizmo raises a shield and forgives a mistake.\n• Bomb, ghost and portal: smash stones, pass through obstacles, send an arrow straight out of its own edge.\n\nSTEP BY STEP\nThe first levels use one color; then come two-, three- and four-color edges, stones, bomb tiles, portal gates and 7×7 boards. Prizmo introduces every new element with a short card. Every level is verified solvable.\n\nTIME ATTACK\nClear as many boards as you can in 90 seconds. Each cleared board +10 seconds, each mistake −3 seconds. Beat your record.\n\nAND MORE\n• Rising praise for streaks, confetti and music that reacts to your play\n• 7 languages: English, Turkish, Portuguese, German, French, Japanese, Korean\n• Plays offline; no ads, no purchases, no data collected",
     "web": {
-      "lead": "Tap an arrow. If its path is clear it slides out; if not, it crashes. Find the right order and clear the board.",
+      "lead": "Bounce arrows off mirrors and send each one out through an edge of its own color. When it gets tough, superhero Prizmo comes to help.",
       "play": "Play in your browser",
       "appStore": "Download on the App Store",
       "googlePlay": "Get it on Google Play",
       "soon": "iPhone app coming soon",
-      "featuresTitle": "Why Ok Kaçış?",
+      "featuresTitle": "Why Prizmo?",
       "features": [
         [
-          "Endless levels",
-          "Boards grow and arrows lock together. Every level is solvable."
+          "Mirrors and colors",
+          "Arrows bounce off mirrors and leave only through an edge of their own color."
         ],
         [
-          "Time attack",
-          "Start with 60 seconds, +8 for every clear board. Beat your record."
+          "Mirrors on reels",
+          "Spin the reels, turn the mirrors, hold the one that helps."
         ],
         [
-          "Combos and bursts",
-          "Quick, correct moves push your multiplier up to x5."
+          "Superhero Prizmo",
+          "Rainbow, shield, bomb: he flies in for the big moments."
         ],
         [
           "7 languages, offline",
-          "Turkish, English, Portuguese, German, French, Japanese, Korean."
+          "No ads, no purchases, in 7 languages."
         ]
       ],
       "howTitle": "How to play",
       "how": [
-        "Tap an arrow whose path to the edge is clear.",
-        "It slides out. Tap a blocked arrow and it crashes, costing a heart.",
-        "Clear every arrow, collect stars, move on to the next board."
+        "Tap an arrow: it flies the way it points and bounces off mirrors.",
+        "It can only leave through an edge of its own color; a wrong hit costs a heart.",
+        "Spin the reels to set the mirrors, clear every arrow, move on."
       ],
       "privacy": "Privacy policy",
       "contact": "Contact",
-      "promoTitle": "Our new game: Ok Kaçış",
-      "promoText": "Slide every arrow off the board in the right order. A free puzzle game."
+      "promoTitle": "Our new game: Prizmo",
+      "promoText": "A mirror and arrow puzzle with superhero Prizmo. Free, no ads."
     },
     "shots": [
       [
-        "Chain epic combos",
-        "Quick, correct moves push you up to x5"
+        "Prizmo to the rescue!",
+        "Bomb, rainbow, shield: he arrives for the big moments"
       ],
       [
-        "Race against the clock",
-        "+8 seconds for every board you clear"
+        "Bounce off the mirrors",
+        "Every arrow must leave through its own color"
       ],
       [
-        "Clear the board perfectly",
-        "Endless levels, every one solvable"
+        "Spin to set the mirrors",
+        "HOLD the reel that helps you"
       ],
       [
-        "Beat your best",
-        "Climb to the top of the leaderboard"
+        "Call the rainbow",
+        "Lift away every arrow of one color"
+      ],
+      [
+        "The hero's mind game",
+        "Hundreds of levels, harder step by step"
       ]
     ]
   },
   "pt": {
-    "name": "Ok Kaçış: Puzzle de Setas",
-    "subtitle": "Deslize as setas para fora",
-    "promotionalText": "Toque em uma seta e ela sai se o caminho estiver livre. Encontre a ordem certa, faça combos e bata seu recorde contra o tempo. Níveis infinitos, 7 idiomas, offline.",
-    "keywords": "quebra-cabeça,lógica,cérebro,raciocínio,labirinto,offline,relaxante,jogo,mente,desafio,grátis,combo",
-    "description": "Ok Kaçış é um jogo de quebra-cabeça tranquilo, mas viciante, em que cada jogada conta.\n\nO tabuleiro está cheio de setas que fazem curvas. Toque em uma: se o caminho estiver livre, ela desliza para fora. Se outra seta estiver no caminho, ela bate e você perde uma vida. Encontre a ordem certa e limpe o tabuleiro.\n\nRECURSOS\n• Níveis infinitos: os tabuleiros crescem e as setas se encaixam cada vez mais. Todo nível tem solução.\n• Contra o tempo: comece com 60 segundos e ganhe +8 segundos a cada tabuleiro limpo. Bata seu recorde.\n• Combos: jogadas rápidas e certas levam o multiplicador até x5.\n• Placar: suas melhores pontuações ficam salvas no aparelho.\n• Dicas: travou? A dica mostra uma seta com o caminho livre.\n• Tema claro e escuro, 7 idiomas, funciona offline.\n\nPerfeito para pausas curtas: a maioria dos níveis leva menos de um minuto.",
+    "name": "Prizmo: Quebra-cabeça do Herói",
+    "subtitle": "Lógica com setas e espelhos",
+    "promotionalText": "Ricocheteie setas nos espelhos e faça cada uma sair pela borda da sua cor. Na hora difícil, o super-herói Prizmo chega: arco-íris, escudo, bomba!",
+    "keywords": "cérebro,raciocínio,laser,luz,prisma,reflexo,super-herói,cor,offline,desafio,estratégia,enigma",
+    "description": "Prizmo é um quebra-cabeça de luz e espelhos. Leve cada seta para fora do tabuleiro pelo caminho certo e, quando precisar de ajuda, o super-herói Prizmo chega voando.\n\nCOMO JOGAR\nToque em uma seta: ela segue para onde aponta e vira 90° ao bater em um espelho. A seta só sai pela borda da sua cor. Bater em outra seta, em uma pedra ou na borda errada custa uma vida.\n\nESPELHOS NOS ROLOS\nOs espelhos numerados estão ligados aos rolos. Gire os rolos para virar os espelhos e SEGURE o rolo que te ajuda. Cada seta que sai ricocheteando dá um novo giro. Sem apostas, sem dinheiro, sem fichas: os rolos são uma ferramenta do quebra-cabeça.\n\nO SUPER-HERÓI PRIZMO\n• Arco-íris: setas que saem ricocheteando enchem o poder do prisma. Quando enche, o Prizmo chega e leva as setas da cor escolhida.\n• Escudo: com poucas vidas, o Prizmo levanta um escudo e perdoa um erro.\n• Bomba, fantasma e portal: quebre pedras, atravesse obstáculos, tire uma seta direto pela sua borda.\n\nPASSO A PASSO\nAs primeiras fases têm uma cor; depois vêm bordas de duas, três e quatro cores, pedras, bombas, portões e tabuleiros 7×7. O Prizmo apresenta cada novidade com um cartão curto. Todas as fases são verificadas e têm solução.\n\nCONTRA O RELÓGIO\nLimpe o máximo de tabuleiros em 90 segundos. Cada tabuleiro limpo +10 segundos, cada erro −3 segundos. Bata seu recorde.\n\nE MAIS\n• Elogios crescentes nas sequências, confete e música que reage ao seu jogo\n• 7 idiomas: português, inglês, turco, alemão, francês, japonês, coreano\n• Funciona offline; sem anúncios, sem compras, sem coleta de dados",
     "web": {
-      "lead": "Toque em uma seta. Se o caminho estiver livre, ela sai; se não, ela bate. Encontre a ordem certa e limpe o tabuleiro.",
+      "lead": "Ricocheteie setas nos espelhos e faça cada uma sair pela borda da sua cor. Na hora difícil, o super-herói Prizmo vem ajudar.",
       "play": "Jogar no navegador",
       "appStore": "Baixar na App Store",
       "googlePlay": "Disponível no Google Play",
       "soon": "App para iPhone em breve",
-      "featuresTitle": "Por que Ok Kaçış?",
+      "featuresTitle": "Por que Prizmo?",
       "features": [
         [
-          "Níveis infinitos",
-          "Os tabuleiros crescem e as setas se encaixam. Todo nível tem solução."
+          "Espelhos e cores",
+          "As setas ricocheteiam nos espelhos e só saem pela borda da sua cor."
         ],
         [
-          "Contra o tempo",
-          "Comece com 60 segundos, +8 a cada tabuleiro limpo. Bata seu recorde."
+          "Espelhos nos rolos",
+          "Gire os rolos, vire os espelhos, segure o que te ajuda."
         ],
         [
-          "Combos e explosões",
-          "Jogadas rápidas e certas levam o multiplicador até x5."
+          "Super-herói Prizmo",
+          "Arco-íris, escudo, bomba: ele chega nos grandes momentos."
         ],
         [
           "7 idiomas, offline",
-          "Turco, inglês, português, alemão, francês, japonês e coreano."
+          "Sem anúncios, sem compras, em 7 idiomas."
         ]
       ],
       "howTitle": "Como jogar",
       "how": [
-        "Toque em uma seta com o caminho livre até a borda.",
-        "Ela desliza para fora. Se a seta estiver bloqueada, ela bate e você perde uma vida.",
-        "Tire todas as setas, ganhe estrelas e vá para o próximo tabuleiro."
+        "Toque em uma seta: ela segue para onde aponta e ricocheteia nos espelhos.",
+        "Ela só sai pela borda da sua cor; bater no lugar errado custa uma vida.",
+        "Gire os rolos para ajustar os espelhos, tire todas as setas e avance."
       ],
       "privacy": "Política de privacidade",
       "contact": "Contato",
-      "promoTitle": "Nosso novo jogo: Ok Kaçış",
-      "promoText": "Tire todas as setas do tabuleiro na ordem certa. Um quebra-cabeça grátis."
+      "promoTitle": "Nosso novo jogo: Prizmo",
+      "promoText": "Quebra-cabeça de setas e espelhos com o super-herói Prizmo. Grátis, sem anúncios."
     },
     "shots": [
       [
-        "Faça combos incríveis",
-        "Jogadas rápidas e certas levam até x5"
+        "Prizmo ao resgate!",
+        "Bomba, arco-íris, escudo: ele chega na hora certa"
       ],
       [
-        "Corra contra o tempo",
-        "+8 segundos a cada tabuleiro limpo"
+        "Ricocheteie nos espelhos",
+        "Cada seta sai pela borda da sua cor"
       ],
       [
-        "Limpe o tabuleiro sem erros",
-        "Níveis infinitos, todos com solução"
+        "Gire e ajuste os espelhos",
+        "SEGURE o rolo que te ajuda"
       ],
       [
-        "Bata seu recorde",
-        "Chegue ao topo do placar"
+        "Chame o arco-íris",
+        "Leve todas as setas de uma cor"
+      ],
+      [
+        "O jogo de lógica do herói",
+        "Centenas de fases, cada vez mais desafiadoras"
       ]
     ]
   },
   "de": {
-    "name": "Ok Kaçış: Pfeil-Rätsel",
-    "subtitle": "Schieb alle Pfeile vom Brett",
-    "promotionalText": "Tippe auf einen Pfeil – ist der Weg frei, gleitet er hinaus. Finde die richtige Reihenfolge, sammle Kombos, knack deinen Rekord. Endlos viele Level, 7 Sprachen, offline.",
-    "keywords": "logik,denkspiel,gehirn,labyrinth,knobeln,offline,entspannend,puzzle,spiel,iq,kostenlos,gehirnjogging",
-    "description": "Ok Kaçış ist ein ruhiges, aber fesselndes Rätselspiel, in dem jeder Zug zählt.\n\nAuf dem Brett liegen verschlungene Pfeile. Tippe einen an: Ist sein Weg frei, gleitet er vom Brett. Steht ein anderer Pfeil im Weg, prallt er dagegen und du verlierst ein Leben. Finde die richtige Reihenfolge und räum das Brett ab.\n\nFUNKTIONEN\n• Endlos viele Level: Die Bretter wachsen, die Pfeile verhaken sich immer stärker. Jedes Level ist lösbar.\n• Gegen die Zeit: Starte mit 60 Sekunden, jedes geräumte Brett bringt +8 Sekunden. Knack deinen Rekord.\n• Kombos: Schnelle, richtige Züge treiben den Multiplikator bis x5.\n• Bestenliste: Deine besten Ergebnisse bleiben auf deinem Gerät.\n• Tipps: Festgefahren? Ein Tipp zeigt einen Pfeil mit freiem Weg.\n• Helles und dunkles Design, 7 Sprachen, offline spielbar.\n\nIdeal für kurze Pausen: Die meisten Level dauern weniger als eine Minute.",
+    "name": "Prizmo: Das Heldenrätsel",
+    "subtitle": "Pfeil- und Spiegel-Logikrätsel",
+    "promotionalText": "Lass Pfeile an Spiegeln abprallen und schicke jeden über den Rand seiner Farbe hinaus. Wird es knifflig, kommt Superheld Prizmo: Regenbogen, Schild, Bombe!",
+    "keywords": "denkspiel,gehirn,logik,laser,licht,prisma,reflexion,superheld,farbe,offline,knobeln,strategie",
+    "description": "Prizmo ist ein Rätsel aus Licht und Spiegeln. Führe jeden Pfeil auf dem richtigen Weg vom Brett, und wenn du Hilfe brauchst, fliegt Superheld Prizmo herbei.\n\nSO WIRD GESPIELT\nTippe einen Pfeil an: Er fliegt in seine Richtung und dreht sich am Spiegel um 90°. Ein Pfeil kommt nur über einen Rand seiner Farbe hinaus. Ein anderer Pfeil, ein Stein oder der falsche Rand kosten ein Herz.\n\nSPIEGEL AUF WALZEN\nDie nummerierten Spiegel hängen an den Walzen. Drehe die Walzen, um die Spiegel zu wenden, und HALTE die Walze, die dir hilft. Jeder abgeprallte Pfeil bringt eine neue Drehung. Keine Einsätze, kein Geld, keine Münzen: Die Walzen sind ein Rätselwerkzeug.\n\nSUPERHELD PRIZMO\n• Regenbogen: Abgeprallte Pfeile füllen die Prismakraft. Ist sie voll, kommt Prizmo und trägt die Pfeile der gewählten Farbe davon.\n• Schild: Bei wenigen Herzen hebt Prizmo einen Schild und verzeiht einen Fehler.\n• Bombe, Geist und Portal: Steine zerschlagen, Hindernisse durchqueren, einen Pfeil direkt über seinen Rand schicken.\n\nSCHRITT FÜR SCHRITT\nDie ersten Level haben eine Farbe; dann folgen zwei-, drei- und vierfarbige Ränder, Steine, Bombenfelder, Portaltore und 7×7-Bretter. Prizmo stellt jedes neue Element mit einer kurzen Karte vor. Jedes Level ist nachweislich lösbar.\n\nGEGEN DIE ZEIT\nRäume in 90 Sekunden so viele Bretter wie möglich. Jedes geräumte Brett +10 Sekunden, jeder Fehler −3 Sekunden. Knacke deinen Rekord.\n\nUND MEHR\n• Steigendes Lob für Serien, Konfetti und Musik, die auf dein Spiel reagiert\n• 7 Sprachen: Deutsch, Englisch, Türkisch, Portugiesisch, Französisch, Japanisch, Koreanisch\n• Spielbar offline; keine Werbung, keine Käufe, keine Datenerfassung",
     "web": {
-      "lead": "Tippe auf einen Pfeil. Ist sein Weg frei, gleitet er hinaus, sonst prallt er dagegen. Finde die richtige Reihenfolge.",
+      "lead": "Lass Pfeile an Spiegeln abprallen und schicke jeden über den Rand seiner Farbe hinaus. Wird es knifflig, hilft Superheld Prizmo.",
       "play": "Im Browser spielen",
       "appStore": "Laden im App Store",
       "googlePlay": "Jetzt bei Google Play",
-      "soon": "iPhone-App bald verfügbar",
-      "featuresTitle": "Warum Ok Kaçış?",
+      "soon": "iPhone-App kommt bald",
+      "featuresTitle": "Warum Prizmo?",
       "features": [
         [
-          "Endlos viele Level",
-          "Die Bretter wachsen, die Pfeile verhaken sich. Jedes Level ist lösbar."
+          "Spiegel und Farben",
+          "Pfeile prallen an Spiegeln ab und kommen nur über einen Rand ihrer Farbe hinaus."
         ],
         [
-          "Gegen die Zeit",
-          "Starte mit 60 Sekunden, +8 für jedes geräumte Brett. Knack deinen Rekord."
+          "Spiegel auf Walzen",
+          "Walzen drehen, Spiegel wenden, die nützliche halten."
         ],
         [
-          "Kombos und Effekte",
-          "Schnelle, richtige Züge treiben den Multiplikator bis x5."
+          "Superheld Prizmo",
+          "Regenbogen, Schild, Bombe: Er kommt in den großen Momenten."
         ],
         [
           "7 Sprachen, offline",
-          "Türkisch, Englisch, Portugiesisch, Deutsch, Französisch, Japanisch, Koreanisch."
+          "Keine Werbung, keine Käufe, in 7 Sprachen."
         ]
       ],
       "howTitle": "So wird gespielt",
       "how": [
-        "Tippe auf einen Pfeil, dessen Weg bis zum Rand frei ist.",
-        "Er gleitet hinaus. Ein blockierter Pfeil prallt dagegen und kostet ein Leben.",
-        "Räum alle Pfeile ab, sammle Sterne und weiter zum nächsten Brett."
+        "Tippe einen Pfeil an: Er fliegt in seine Richtung und prallt an Spiegeln ab.",
+        "Er kommt nur über einen Rand seiner Farbe hinaus; ein falscher Treffer kostet ein Herz.",
+        "Drehe die Walzen, stelle die Spiegel, räume alle Pfeile und weiter geht's."
       ],
       "privacy": "Datenschutz",
       "contact": "Kontakt",
-      "promoTitle": "Unser neues Spiel: Ok Kaçış",
-      "promoText": "Schieb alle Pfeile in der richtigen Reihenfolge vom Brett. Ein kostenloses Rätselspiel."
+      "promoTitle": "Unser neues Spiel: Prizmo",
+      "promoText": "Ein Pfeil- und Spiegelrätsel mit Superheld Prizmo. Kostenlos, ohne Werbung."
     },
     "shots": [
       [
-        "Kombos ohne Ende",
-        "Schnelle, richtige Züge bringen bis x5"
+        "Prizmo hilft!",
+        "Bombe, Regenbogen, Schild: er kommt im richtigen Moment"
       ],
       [
-        "Rennen gegen die Zeit",
-        "+8 Sekunden für jedes geräumte Brett"
+        "Prall an Spiegeln ab",
+        "Jeder Pfeil muss über den Rand seiner Farbe"
       ],
       [
-        "Räum das Brett perfekt ab",
-        "Endlos viele Level, alle lösbar"
+        "Drehen, Spiegel stellen",
+        "HALTE die Walze, die dir hilft"
       ],
       [
-        "Knack deinen Rekord",
-        "Ab an die Spitze der Bestenliste"
+        "Ruf den Regenbogen",
+        "Alle Pfeile einer Farbe auf einmal weg"
+      ],
+      [
+        "Das Denkspiel des Helden",
+        "Hunderte Level, Schritt für Schritt schwerer"
       ]
     ]
   },
   "fr": {
-    "name": "Ok Kaçış : Puzzle de flèches",
-    "subtitle": "Fais glisser chaque flèche",
-    "promotionalText": "Touche une flèche : si la voie est libre, elle s’échappe. Trouve le bon ordre, enchaîne les combos et bats ton record contre la montre. Niveaux infinis, 7 langues.",
-    "keywords": "casse-tête,logique,cerveau,réflexion,labyrinthe,énigme,hors ligne,relaxant,jeu,esprit,défi,gratuit",
-    "description": "Ok Kaçış est un casse-tête calme mais prenant, où chaque coup compte.\n\nLe plateau est rempli de flèches sinueuses. Touche-en une : si son chemin est libre, elle glisse hors du plateau. Si une autre flèche bloque le passage, elle la percute et tu perds une vie. Trouve le bon ordre et vide le plateau.\n\nFONCTIONNALITÉS\n• Niveaux infinis : les plateaux grandissent et les flèches s’imbriquent de plus en plus. Chaque niveau a une solution.\n• Contre la montre : commence avec 60 secondes, chaque plateau vidé rapporte +8 secondes. Bats ton record.\n• Combos : des coups rapides et justes font grimper le multiplicateur jusqu’à x5.\n• Classement : tes meilleurs scores restent sur ton appareil.\n• Indices : bloqué ? Un indice montre une flèche dont le chemin est libre.\n• Thème clair et sombre, 7 langues, jouable hors ligne.\n\nIdéal pour les petites pauses : la plupart des niveaux durent moins d’une minute.",
+    "name": "Prizmo : casse-tête du héros",
+    "subtitle": "Logique de flèches et miroirs",
+    "promotionalText": "Fais rebondir les flèches sur les miroirs et sors chacune par un bord de sa couleur. Quand ça se corse, le super-héros Prizmo arrive : arc-en-ciel, bouclier, bombe !",
+    "keywords": "énigme,cerveau,réflexion,laser,lumière,prisme,reflet,super-héros,couleur,hors-ligne,stratégie",
+    "description": "Prizmo est un casse-tête de lumière et de miroirs. Fais sortir chaque flèche du plateau par le bon chemin et, quand tu as besoin d'aide, le super-héros Prizmo arrive en volant.\n\nCOMMENT JOUER\nTouche une flèche : elle part dans sa direction et tourne de 90° sur un miroir. Une flèche ne sort que par un bord de sa couleur. Heurter une autre flèche, une pierre ou le mauvais bord coûte un cœur.\n\nDES MIROIRS SUR ROULEAUX\nLes miroirs numérotés sont reliés aux rouleaux. Lance les rouleaux pour tourner les miroirs et GARDE le rouleau utile. Chaque flèche sortie après un rebond donne un nouveau tour. Pas de mise, pas d'argent, pas de jetons : les rouleaux sont un outil de casse-tête.\n\nLE SUPER-HÉROS PRIZMO\n• Arc-en-ciel : les flèches sorties en rebondissant remplissent le pouvoir du prisme. Quand il est plein, Prizmo arrive et emporte les flèches de la couleur choisie.\n• Bouclier : quand il te reste peu de cœurs, Prizmo lève un bouclier et pardonne une erreur.\n• Bombe, fantôme et portail : brise les pierres, traverse les obstacles, fais sortir une flèche directement par son bord.\n\nPAS À PAS\nLes premiers niveaux n'ont qu'une couleur ; viennent ensuite des bords à deux, trois et quatre couleurs, des pierres, des cases bombe, des portes et des plateaux 7×7. Prizmo présente chaque nouveauté avec une courte carte. Chaque niveau est vérifié et a une solution.\n\nCONTRE LA MONTRE\nVide un maximum de plateaux en 90 secondes. Chaque plateau vidé +10 secondes, chaque erreur −3 secondes. Bats ton record.\n\nET AUSSI\n• Des félicitations qui montent avec les séries, des confettis et une musique qui réagit à ton jeu\n• 7 langues : français, anglais, turc, portugais, allemand, japonais, coréen\n• Fonctionne hors ligne ; sans publicité, sans achats, sans collecte de données",
     "web": {
-      "lead": "Touche une flèche. Si son chemin est libre, elle s’échappe ; sinon, elle percute. Trouve le bon ordre et vide le plateau.",
+      "lead": "Fais rebondir les flèches sur les miroirs et fais sortir chacune par un bord de sa couleur. Quand ça se corse, le super-héros Prizmo vient t'aider.",
       "play": "Jouer dans le navigateur",
-      "appStore": "Télécharger dans l’App Store",
+      "appStore": "Télécharger dans l'App Store",
       "googlePlay": "Disponible sur Google Play",
-      "soon": "Appli iPhone bientôt disponible",
-      "featuresTitle": "Pourquoi Ok Kaçış ?",
+      "soon": "Application iPhone bientôt disponible",
+      "featuresTitle": "Pourquoi Prizmo ?",
       "features": [
         [
-          "Niveaux infinis",
-          "Les plateaux grandissent, les flèches s’imbriquent. Chaque niveau a une solution."
+          "Miroirs et couleurs",
+          "Les flèches rebondissent sur les miroirs et ne sortent que par un bord de leur couleur."
         ],
         [
-          "Contre la montre",
-          "Commence avec 60 secondes, +8 par plateau vidé. Bats ton record."
+          "Des miroirs sur rouleaux",
+          "Lance les rouleaux, tourne les miroirs, garde le bon."
         ],
         [
-          "Combos et explosions",
-          "Des coups rapides et justes font grimper le multiplicateur jusqu’à x5."
+          "Le super-héros Prizmo",
+          "Arc-en-ciel, bouclier, bombe : il arrive aux grands moments."
         ],
         [
           "7 langues, hors ligne",
-          "Turc, anglais, portugais, allemand, français, japonais, coréen."
+          "Sans publicité, sans achats, en 7 langues."
         ]
       ],
       "howTitle": "Comment jouer",
       "how": [
-        "Touche une flèche dont le chemin jusqu’au bord est libre.",
-        "Elle glisse hors du plateau. Une flèche bloquée percute l’obstacle et te coûte une vie.",
-        "Vide le plateau, gagne des étoiles et passe au suivant."
+        "Touche une flèche : elle part dans sa direction et rebondit sur les miroirs.",
+        "Elle ne sort que par un bord de sa couleur ; une mauvaise sortie coûte un cœur.",
+        "Lance les rouleaux pour placer les miroirs, vide le plateau et continue."
       ],
-      "privacy": "Politique de confidentialité",
+      "privacy": "Confidentialité",
       "contact": "Contact",
-      "promoTitle": "Notre nouveau jeu : Ok Kaçış",
-      "promoText": "Fais sortir chaque flèche du plateau dans le bon ordre. Un casse-tête gratuit."
+      "promoTitle": "Notre nouveau jeu : Prizmo",
+      "promoText": "Un casse-tête de flèches et de miroirs avec le super-héros Prizmo. Gratuit, sans publicité."
     },
     "shots": [
       [
-        "Enchaîne les combos",
-        "Des coups rapides et justes, jusqu’à x5"
+        "Prizmo à la rescousse !",
+        "Bombe, arc-en-ciel, bouclier : il arrive au bon moment"
       ],
       [
-        "Course contre la montre",
-        "+8 secondes par plateau vidé"
+        "Rebondis sur les miroirs",
+        "Chaque flèche sort par un bord de sa couleur"
       ],
       [
-        "Vide le plateau sans faute",
-        "Niveaux infinis, tous résolubles"
+        "Lance, règle les miroirs",
+        "GARDE le rouleau qui t'aide"
       ],
       [
-        "Bats ton record",
-        "Grimpe en tête du classement"
+        "Appelle l'arc-en-ciel",
+        "Toutes les flèches d'une couleur s'envolent"
+      ],
+      [
+        "Le jeu de logique du héros",
+        "Des centaines de niveaux, de plus en plus durs"
       ]
     ]
   },
   "ja": {
-    "name": "Ok Kaçış：矢印パズル",
-    "subtitle": "矢印を順番にすべらせて脱出",
-    "promotionalText": "矢印をタップ。進む先が空いていれば外へ脱出！正しい順番を見つけて、コンボをつなぎ、タイムアタックで記録を更新しよう。レベル無限・7言語・オフラインOK。",
-    "keywords": "脳トレ,ロジック,迷路,頭脳,ひまつぶし,オフライン,無料,カジュアル,コンボ,タイムアタック,頭の体操,謎解き,ゲーム,知育,一筆",
-    "description": "Ok Kaçış（オク・カチュシュ）は、一手一手が大切な、落ち着いて遊べるのについ夢中になるパズルゲームです。\n\nボードには曲がりくねった矢印が並んでいます。矢印をタップして、進む先が空いていればボードの外へすべり出ます。ほかの矢印にぶつかるとライフが1つ減ります。正しい順番を見つけてボードを空にしよう。\n\n特長\n• レベル無限：ボードはだんだん大きくなり、矢印同士がしっかりかみ合っていきます。どのレベルも必ず解けます。\n• タイムアタック：60秒からスタート。ボードをクリアするたびに+8秒。自己ベストを更新しよう。\n• コンボ：すばやく正確に動かすと倍率が最大x5まで上がります。\n• ランキング：ベストスコアは端末に保存されます。\n• ヒント：行き詰まったら、進める矢印を教えてくれます。\n• ライト／ダークテーマ、7言語対応、オフラインで遊べます。\n\nちょっとした休憩にぴったり。ほとんどのレベルは1分以内で遊べます。",
+    "name": "Prizmo：ヒーローの頭脳パズル",
+    "subtitle": "鏡と矢印のロジックパズル",
+    "promotionalText": "矢印を鏡で反射させ、同じ色のふちから外へ出そう。ピンチにはスーパーヒーローのPrizmoが飛んでくる：レインボー、シールド、ボム！",
+    "keywords": "脳トレ,謎解き,レーザー,光,プリズム,反射,スーパーヒーロー,色,オフライン,戦略,ひらめき,知育,頭の体操,ひまつぶし,無料ゲーム,レーザーパズル",
+    "description": "Prizmoは光と鏡のパズル。盤面の矢印を正しい道すじで外へ出そう。助けが必要なときは、スーパーヒーローのPrizmoが飛んできます。\n\n遊び方\n矢印をタップすると向いている方へ飛び、鏡に当たると90°曲がります。矢印は自分と同じ色のふちからしか出られません。ほかの矢印や石、ちがう色のふちに当たるとハートが減ります。\n\nリールで動く鏡\n番号つきの鏡は下のリールとつながっています。リールをまわして鏡の向きを変え、役に立つリールは「ホールド」。反射して出た矢印1本ごとに回転が1つ増えます。賭けもお金もコインもありません。リールはパズルの道具です。\n\nスーパーヒーローPrizmo\n• レインボー：反射して出た矢印でプリズムパワーがたまります。満タンになるとPrizmoが来て、選んだ色の矢印を運び去ります。\n• シールド：ハートが少なくなるとPrizmoがシールドを張り、ミスを1回守ります。\n• ボム、ゴースト、ポータル：石をこわし、障害物をすり抜け、矢印を自分のふちから直接出せます。\n\nだんだんむずかしく\n最初は1色。やがて2色・3色・4色のふち、石、ボムのマス、ポータルゲート、7×7の盤面が登場します。新しい要素はPrizmoが短いカードで紹介。どのレベルも解けることを確認済みです。\n\nタイムアタック\n90秒でできるだけ多くの盤面をクリア。クリアで+10秒、ミスで−3秒。自己ベストを更新しよう。\n\nそのほか\n• 連続で高まるほめ言葉、紙吹雪、プレイに合わせて変わる音楽\n• 7言語：日本語、英語、トルコ語、ポルトガル語、ドイツ語、フランス語、韓国語\n• オフラインで遊べます。広告なし、課金なし、データ収集なし",
     "web": {
-      "lead": "矢印をタップ。進む先が空いていれば脱出、ふさがっていればぶつかります。正しい順番を見つけよう。",
-      "play": "ブラウザでプレイ",
+      "lead": "矢印を鏡で反射させ、同じ色のふちから外へ出そう。ピンチにはスーパーヒーローのPrizmoが助けに来ます。",
+      "play": "ブラウザで遊ぶ",
       "appStore": "App Storeからダウンロード",
       "googlePlay": "Google Playで手に入れよう",
-      "soon": "iPhoneアプリは近日公開",
-      "featuresTitle": "Ok Kaçışの特長",
+      "soon": "iPhoneアプリ近日公開",
+      "featuresTitle": "Prizmoのここが楽しい",
       "features": [
         [
-          "レベル無限",
-          "ボードは大きくなり、矢印がかみ合っていきます。どのレベルも必ず解けます。"
+          "鏡と色",
+          "矢印は鏡で反射し、同じ色のふちからしか出られません。"
         ],
         [
-          "タイムアタック",
-          "60秒からスタート、クリアごとに+8秒。記録を更新しよう。"
+          "リールで動く鏡",
+          "リールをまわして鏡を回し、役立つものはホールド。"
         ],
         [
-          "コンボと演出",
-          "すばやく正確な手で倍率が最大x5に。"
+          "スーパーヒーローPrizmo",
+          "レインボー、シールド、ボム。大事な場面で飛んできます。"
         ],
         [
           "7言語・オフライン",
-          "トルコ語、英語、ポルトガル語、ドイツ語、フランス語、日本語、韓国語。"
+          "広告なし、課金なし、7言語対応。"
         ]
       ],
       "howTitle": "遊び方",
       "how": [
-        "ボードの端まで進む先が空いている矢印をタップ。",
-        "矢印がすべり出ます。ふさがれた矢印はぶつかってライフが減ります。",
-        "すべての矢印を出して星を集め、次のボードへ。"
+        "矢印をタップすると、向いている方へ飛び、鏡で反射します。",
+        "出られるのは同じ色のふちだけ。まちがえるとハートが減ります。",
+        "リールで鏡を合わせ、矢印をすべて出して次のレベルへ。"
       ],
       "privacy": "プライバシーポリシー",
       "contact": "お問い合わせ",
-      "promoTitle": "新作ゲーム：Ok Kaçış",
-      "promoText": "矢印を正しい順番でボードから脱出させよう。無料のパズルゲーム。"
+      "promoTitle": "新作ゲーム：Prizmo",
+      "promoText": "スーパーヒーローPrizmoと一緒に遊ぶ、鏡と矢印のパズル。無料・広告なし。"
     },
     "shots": [
       [
-        "コンボをつなげ！",
-        "すばやく正確な手で倍率は最大x5"
+        "Prizmoが\n助けに来る！",
+        "ボム、レインボー、シールド\nここぞという時に登場"
       ],
       [
-        "タイムアタックに\n挑戦",
-        "ボードをクリアするたびに+8秒"
+        "鏡で反射させよう",
+        "矢印は同じ色のふちから\n外へ出そう"
       ],
       [
-        "ノーミスでクリア",
-        "レベル無限、どれも必ず解ける"
+        "リールで鏡を合わせよう",
+        "役立つリールは\nホールドで固定"
       ],
       [
-        "自己ベストを更新",
-        "ランキングの頂点をめざそう"
+        "虹を呼び出そう",
+        "同じ色の矢印を\nまとめて飛ばす"
+      ],
+      [
+        "ヒーローの頭脳パズル",
+        "だんだんむずかしくなる\nたくさんのレベル"
       ]
     ]
   },
   "ko": {
-    "name": "Ok Kaçış: 화살표 퍼즐",
-    "subtitle": "화살표를 순서대로 빼내세요",
-    "promotionalText": "화살표를 탭하면 앞길이 비어 있을 때 빠져나가요. 올바른 순서를 찾고 콤보를 이어 타임 어택 기록을 깨 보세요. 무한 레벨, 7개 언어, 오프라인 플레이.",
-    "keywords": "두뇌,논리,탈출,미로,브레인,오프라인,무료,캐주얼,콤보,타임어택,두뇌게임,퍼즐게임,머리,지능,게임",
-    "description": "Ok Kaçış(오크 카추시)는 한 수 한 수가 중요한, 차분하지만 빠져드는 퍼즐 게임입니다.\n\n보드에는 구불구불한 화살표가 가득합니다. 화살표를 탭하면 앞길이 비어 있을 때 보드 밖으로 미끄러져 나갑니다. 다른 화살표에 막혀 있으면 부딪혀서 하트를 하나 잃어요. 올바른 순서를 찾아 보드를 비우세요.\n\n특징\n• 무한 레벨: 보드가 점점 커지고 화살표가 더 단단히 얽힙니다. 모든 레벨은 풀 수 있어요.\n• 타임 어택: 60초로 시작해 보드를 비울 때마다 +8초. 최고 기록을 깨 보세요.\n• 콤보: 빠르고 정확한 수로 배율을 최대 x5까지 올리세요.\n• 랭킹: 최고 점수는 기기에 저장됩니다.\n• 힌트: 막히면 앞길이 열린 화살표를 알려 줍니다.\n• 라이트/다크 테마, 7개 언어, 오프라인 플레이.\n\n짧은 휴식에 딱 좋아요. 대부분의 레벨은 1분이 채 걸리지 않습니다.",
+    "name": "Prizmo: 영웅의 두뇌 퍼즐",
+    "subtitle": "거울과 화살표 논리 퍼즐",
+    "promotionalText": "화살표를 거울에 반사시켜 같은 색 테두리로 내보내세요. 어려울 땐 슈퍼히어로 Prizmo가 날아와요: 무지개, 방패, 폭탄!",
+    "keywords": "집중력,수수께끼,레이저,빛,프리즘,반사,슈퍼히어로,색깔,오프라인,전략,아이큐,추리,무료게임,시간때우기,레이저퍼즐",
+    "description": "Prizmo는 빛과 거울의 퍼즐이에요. 보드의 화살표를 올바른 길로 모두 내보내세요. 도움이 필요할 땐 슈퍼히어로 Prizmo가 날아와요.\n\n게임 방법\n화살표를 누르면 가리키는 방향으로 날아가고, 거울에 닿으면 90° 꺾여요. 화살표는 자기 색 테두리로만 나갈 수 있어요. 다른 화살표나 돌, 다른 색 테두리에 부딪히면 하트가 줄어요.\n\n릴로 움직이는 거울\n번호가 붙은 거울은 아래 릴과 연결돼요. 릴을 돌려 거울 방향을 바꾸고, 도움이 되는 릴은 고정하세요. 반사되어 나간 화살표마다 회전이 하나씩 늘어요. 베팅도, 돈도, 코인도 없어요. 릴은 퍼즐 도구예요.\n\n슈퍼히어로 Prizmo\n• 무지개: 반사되어 나간 화살표가 프리즘 파워를 채워요. 가득 차면 Prizmo가 와서 고른 색의 화살표를 날려 보내요.\n• 방패: 하트가 얼마 안 남으면 Prizmo가 방패를 펼쳐 실수 한 번을 막아 줘요.\n• 폭탄, 유령, 포털: 돌을 부수고, 장애물을 통과하고, 화살표를 자기 테두리로 바로 내보내요.\n\n차근차근 어려워져요\n처음에는 한 가지 색으로 시작해요. 이어서 두·세·네 가지 색 테두리, 돌, 폭탄 칸, 포털 게이트, 7×7 보드가 나와요. 새 요소는 Prizmo가 짧은 카드로 소개해요. 모든 레벨은 풀 수 있다는 것이 확인되었어요.\n\n타임 어택\n90초 동안 최대한 많은 보드를 클리어하세요. 클리어하면 +10초, 실수하면 −3초. 최고 기록에 도전하세요.\n\n그 밖에\n• 연속 플레이에 따라 커지는 칭찬, 색종이, 플레이에 반응하는 음악\n• 7개 언어: 한국어, 영어, 터키어, 포르투갈어, 독일어, 프랑스어, 일본어\n• 오프라인으로 플레이; 광고 없음, 결제 없음, 데이터 수집 없음",
     "web": {
-      "lead": "화살표를 탭하세요. 앞길이 비어 있으면 빠져나가고, 막혀 있으면 부딪혀요. 올바른 순서를 찾아보세요.",
+      "lead": "화살표를 거울에 반사시켜 같은 색 테두리로 내보내세요. 어려울 땐 슈퍼히어로 Prizmo가 도와줘요.",
       "play": "브라우저에서 플레이",
       "appStore": "App Store에서 다운로드",
       "googlePlay": "Google Play에서 다운로드",
-      "soon": "iPhone 앱 곧 출시",
-      "featuresTitle": "Ok Kaçış의 특징",
+      "soon": "iPhone 앱 출시 예정",
+      "featuresTitle": "Prizmo의 매력",
       "features": [
         [
-          "무한 레벨",
-          "보드가 커지고 화살표가 얽혀요. 모든 레벨은 풀 수 있어요."
+          "거울과 색깔",
+          "화살표는 거울에 반사되고 자기 색 테두리로만 나갈 수 있어요."
         ],
         [
-          "타임 어택",
-          "60초로 시작, 보드를 비울 때마다 +8초. 기록을 깨 보세요."
+          "릴로 움직이는 거울",
+          "릴을 돌려 거울을 바꾸고, 도움이 되는 릴은 고정."
         ],
         [
-          "콤보와 효과",
-          "빠르고 정확한 수로 배율을 최대 x5까지."
+          "슈퍼히어로 Prizmo",
+          "무지개, 방패, 폭탄: 중요한 순간에 날아와요."
         ],
         [
           "7개 언어, 오프라인",
-          "터키어, 영어, 포르투갈어, 독일어, 프랑스어, 일본어, 한국어."
+          "광고 없음, 결제 없음, 7개 언어 지원."
         ]
       ],
-      "howTitle": "플레이 방법",
+      "howTitle": "게임 방법",
       "how": [
-        "보드 가장자리까지 앞길이 비어 있는 화살표를 탭하세요.",
-        "화살표가 빠져나가요. 막힌 화살표는 부딪혀서 하트를 잃어요.",
-        "모든 화살표를 빼내고 별을 모아 다음 보드로."
+        "화살표를 누르면 가리키는 방향으로 날아가 거울에 반사돼요.",
+        "자기 색 테두리로만 나갈 수 있고, 잘못 부딪히면 하트가 줄어요.",
+        "릴을 돌려 거울을 맞추고, 화살표를 모두 내보내고 다음으로!"
       ],
       "privacy": "개인정보 처리방침",
       "contact": "문의",
-      "promoTitle": "새 게임: Ok Kaçış",
-      "promoText": "화살표를 올바른 순서로 보드에서 빼내세요. 무료 퍼즐 게임."
+      "promoTitle": "새 게임: Prizmo",
+      "promoText": "슈퍼히어로 Prizmo와 함께하는 거울과 화살표 퍼즐. 무료, 광고 없음."
     },
     "shots": [
       [
-        "콤보를 이어가세요!",
-        "빠르고 정확한 수로 최대 x5"
+        "Prizmo가 도와줘요!",
+        "폭탄, 무지개, 방패\n중요한 순간에 날아와요"
       ],
       [
-        "시간과의 승부",
-        "보드를 비울 때마다 +8초"
+        "거울에 반사시키세요",
+        "화살표는 자기 색\n테두리로 나가야 해요"
       ],
       [
-        "보드를 완벽하게 클리어",
-        "무한 레벨, 모두 풀 수 있어요"
+        "릴을 돌려 거울을 맞추세요",
+        "도움이 되는 릴은\n고정하세요"
       ],
       [
-        "최고 기록에 도전",
-        "랭킹 1위를 노려 보세요"
+        "무지개를 부르세요",
+        "한 가지 색 화살표를\n한 번에 날려 보내요"
+      ],
+      [
+        "영웅의 두뇌 퍼즐",
+        "차근차근 어려워지는\n수많은 레벨"
       ]
     ]
   }

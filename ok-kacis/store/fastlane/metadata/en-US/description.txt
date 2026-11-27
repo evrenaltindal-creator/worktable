@@ -1,13 +1,23 @@
-Ok Kaçış is a calm but gripping puzzle game where every move counts.
+Prizmo is a puzzle of light and mirrors. Guide every arrow off the board along the right path, and when you need help, the superhero Prizmo flies in.
 
-The board is full of bending arrows. Tap one: if its path is clear, it slides off the board. If another arrow is in the way, it crashes and you lose a heart. Find the right order and clear the board.
+HOW TO PLAY
+Tap an arrow: it flies the way it points and turns 90° when it hits a mirror. An arrow can only leave through an edge of its own color. Hitting another arrow, a stone or the wrong edge costs a heart.
 
-FEATURES
-• Endless levels: boards grow and the arrows lock together tighter. Every level is solvable.
-• Time attack: start with 60 seconds and earn +8 seconds for every board you clear. Beat your record.
-• Combos: quick, correct moves push your multiplier up to x5.
-• Leaderboard: your best scores are kept on your device.
-• Hints: stuck? A hint shows an arrow with a clear path.
-• Light and dark themes, 7 languages, plays offline.
+MIRRORS ON REELS
+Numbered mirrors are linked to the reels below. Spin the reels to turn the mirrors and HOLD the reel that helps you. Every arrow that bounces out earns a new spin. No bets, no money, no coins: the reels are a puzzle tool.
 
-Great for short breaks: most levels take less than a minute.
+SUPERHERO PRIZMO
+• Rainbow: arrows that bounce out fill the prism power. When it's full, Prizmo arrives and lifts away the arrows of the color you choose.
+• Shield: when you're low on hearts, Prizmo raises a shield and forgives a mistake.
+• Bomb, ghost and portal: smash stones, pass through obstacles, send an arrow straight out of its own edge.
+
+STEP BY STEP
+The first levels use one color; then come two-, three- and four-color edges, stones, bomb tiles, portal gates and 7×7 boards. Prizmo introduces every new element with a short card. Every level is verified solvable.
+
+TIME ATTACK
+Clear as many boards as you can in 90 seconds. Each cleared board +10 seconds, each mistake −3 seconds. Beat your record.
+
+AND MORE
+• Rising praise for streaks, confetti and music that reacts to your play
+• 7 languages: English, Turkish, Portuguese, German, French, Japanese, Korean
+• Plays offline; no ads, no purchases, no data collected
